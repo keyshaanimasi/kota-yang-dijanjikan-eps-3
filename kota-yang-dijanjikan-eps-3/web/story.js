@@ -5,26 +5,26 @@
 // render stills, cek sheet — jangan langsung render penuh.
 export const FPS = 30, TOTAL = 1751, DECK = 6;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 30, light: 'day' },
-  { id: 's2', a: 38, b: 203, light: 'day' },
-  { id: 's3', a: 218, b: 268, light: 'day' },
-  { id: 's4', a: 283, b: 335, light: 'day' },
-  { id: 's5', a: 345, b: 396, light: 'day' },
-  { id: 's6', a: 409, b: 450, light: 'day' },
-  { id: 's7', a: 462, b: 532, light: 'day' },
-  { id: 's8', a: 549, b: 605, light: 'day' },
-  { id: 's9', a: 618, b: 739, light: 'day' },
-  { id: 's10', a: 749, b: 824, light: 'day' },
-  { id: 's11', a: 839, b: 909, light: 'golden' },
-  { id: 's12', a: 922, b: 974, light: 'golden' },
-  { id: 's13', a: 988, b: 1100, light: 'golden' },
-  { id: 's14', a: 1110, b: 1189, light: 'golden' },
-  { id: 's15', a: 1196, b: 1313, light: 'golden' },
-  { id: 's16', a: 1326, b: 1374, light: 'night' },
-  { id: 's17', a: 1385, b: 1427, light: 'night' },
-  { id: 's18', a: 1437, b: 1521, light: 'night' },
-  { id: 's19', a: 1533, b: 1684, light: 'night' },
-  { id: 'akhir', a: 1699, b: 1744, light: 'night' },
+  { id: 'hook', a: 0, b: 30, light: 'day', scene: 'pasar_pagi', focus: [-0.50, 7.30, -0.80] },
+  { id: 's2', a: 38, b: 203, light: 'day', scene: 'papan_harga', focus: [-0.70, 7.40, -1] },
+  { id: 's3', a: 218, b: 268, light: 'day', scene: 'gaji', focus: [-0.50, 7.20, 0.50] },
+  { id: 's4', a: 283, b: 335, light: 'day', scene: 'tawar', focus: [-0.30, 7.30, -0.60] },
+  { id: 's5', a: 345, b: 396, light: 'day', scene: 'tawar', focus: [-0.30, 7.30, -0.60] },
+  { id: 's6', a: 409, b: 450, light: 'day', scene: 'senyum', focus: [-0.30, 7.40, 0] },
+  { id: 's7', a: 462, b: 532, light: 'day', scene: 'alasan', focus: [-0.70, 7.40, -1] },
+  { id: 's8', a: 549, b: 605, light: 'day', scene: 'alasan', focus: [-0.70, 7.40, -1] },
+  { id: 's9', a: 618, b: 739, light: 'day', scene: 'lewat', focus: [-0.70, 7.30, 0] },
+  { id: 's10', a: 749, b: 824, light: 'day', scene: 'hitung_uang', focus: [-0.50, 7.30, 0.50] },
+  { id: 's11', a: 839, b: 909, light: 'day', scene: 'janji', focus: [0.20, 7.30, -0.20] },
+  { id: 's12', a: 922, b: 974, light: 'day', scene: 'janji', focus: [0.20, 7.30, -0.20] },
+  { id: 's13', a: 988, b: 1100, light: 'golden', scene: 'buku', focus: [-0.50, 7.25, 0.40] },
+  { id: 's14', a: 1110, b: 1189, light: 'golden', scene: 'walikota', focus: [0.30, 7.30, -0.20] },
+  { id: 's15', a: 1196, b: 1313, light: 'golden', scene: 'walikota', focus: [0.30, 7.30, -0.20] },
+  { id: 's16', a: 1326, b: 1374, light: 'golden', scene: 'pot', focus: [0.20, 6.55, 0.70] },
+  { id: 's17', a: 1385, b: 1427, light: 'golden', scene: 'pot_hilang', focus: [0.20, 6.55, 0.70] },
+  { id: 's18', a: 1437, b: 1521, light: 'golden', scene: 'pengumuman', focus: [0.90, 7.35, -0.90] },
+  { id: 's19', a: 1533, b: 1684, light: 'golden', scene: 'pengumuman', focus: [0.90, 7.35, -0.90] },
+  { id: 'akhir', a: 1699, b: 1744, light: 'night', scene: 'pengumuman', focus: [0.90, 7.35, -0.90] },
 ];
 export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
 
@@ -61,111 +61,104 @@ export const lightFor = (S, f) => {
 // Panggung di sekitar (0, DECK, -0.5); kamera di selatan (z +), melihat ke utara (z -).
 const CAMS = {
   hook: [
-    { f: 0, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 10, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 10, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 30, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 0, pos: [0.70, 8.40, 6], look: [-0.50, 7.30, -0.80], fov: 42 },
+    { f: 15, pos: [0.52, 8.40, 5.80], look: [-0.50, 7.30, -0.80], fov: 42 },
+    { f: 30, pos: [1, 8.40, 5.52], look: [-0.50, 7.30, -0.80], fov: 41 },
   ],
   s2: [
-    { f: 38, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 120, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 203, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40 },
+    { f: 38, pos: [-0.30, 9, 8.50], look: [-0.70, 7.40, -1], fov: 44 },
+    { f: 120, pos: [-0.36, 9, 8.21], look: [-0.70, 7.40, -1], fov: 44 },
+    { f: 203, pos: [0, 9, 7.84], look: [-0.70, 7.40, -1], fov: 43 },
   ],
   s3: [
-    { f: 218, pos: [-3.20, 7.70, 4.60], look: [0, 7.20, -0.80], fov: 38 },
-    { f: 243, pos: [-3.60, 7.70, 5], look: [0, 7.20, -1.20], fov: 37 },
-    { f: 268, pos: [-2.40, 7.60, 3.60], look: [0, 7.40, -0.50], fov: 32 },
+    { f: 218, pos: [0.70, 8.30, 7.30], look: [-0.50, 7.20, 0.50], fov: 42 },
+    { f: 243, pos: [0.52, 8.30, 7.10], look: [-0.50, 7.20, 0.50], fov: 42 },
+    { f: 268, pos: [1, 8.30, 6.82], look: [-0.50, 7.20, 0.50], fov: 41 },
   ],
   s4: [
-    { f: 283, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 301, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 315, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 335, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 283, pos: [0.10, 8.90, 8.90], look: [-0.30, 7.30, -0.60], fov: 44 },
+    { f: 309, pos: [0.04, 8.90, 8.62], look: [-0.30, 7.30, -0.60], fov: 44 },
+    { f: 335, pos: [0.40, 8.90, 8.24], look: [-0.30, 7.30, -0.60], fov: 43 },
   ],
   s5: [
-    { f: 345, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 370, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 396, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40 },
+    { f: 345, pos: [0.90, 8.40, 6.20], look: [-0.30, 7.30, -0.60], fov: 42 },
+    { f: 370, pos: [0.72, 8.40, 6], look: [-0.30, 7.30, -0.60], fov: 42 },
+    { f: 396, pos: [1.20, 8.40, 5.72], look: [-0.30, 7.30, -0.60], fov: 41 },
   ],
   s6: [
-    { f: 409, pos: [-3.20, 7.70, 4.60], look: [0, 7.20, -0.80], fov: 38 },
-    { f: 429, pos: [-3.60, 7.70, 5], look: [0, 7.20, -1.20], fov: 37 },
-    { f: 450, pos: [-2.40, 7.60, 3.60], look: [0, 7.40, -0.50], fov: 32 },
+    { f: 409, pos: [-0.10, 7.95, 3.60], look: [-0.30, 7.40, 0], fov: 32 },
+    { f: 429, pos: [-0.13, 7.95, 3.49], look: [-0.30, 7.40, 0], fov: 32 },
+    { f: 450, pos: [0.20, 7.95, 3.35], look: [-0.30, 7.40, 0], fov: 31 },
   ],
   s7: [
-    { f: 462, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 486, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 512, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 532, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 462, pos: [-1.50, 8.15, 4], look: [-0.70, 7.40, -1], fov: 36 },
+    { f: 497, pos: [-1.38, 8.15, 3.85], look: [-0.70, 7.40, -1], fov: 36 },
+    { f: 532, pos: [-1.20, 8.15, 3.65], look: [-0.70, 7.40, -1], fov: 35 },
   ],
   s8: [
-    { f: 549, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 577, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 605, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40 },
+    { f: 549, pos: [0.50, 8.50, 5.80], look: [-0.70, 7.40, -1], fov: 42 },
+    { f: 577, pos: [0.32, 8.50, 5.60], look: [-0.70, 7.40, -1], fov: 42 },
+    { f: 605, pos: [0.80, 8.50, 5.32], look: [-0.70, 7.40, -1], fov: 41 },
   ],
   s9: [
-    { f: 618, pos: [-3.20, 7.70, 4.60], look: [0, 7.20, -0.80], fov: 38 },
-    { f: 678, pos: [-3.60, 7.70, 5], look: [0, 7.20, -1.20], fov: 37 },
-    { f: 739, pos: [-2.40, 7.60, 3.60], look: [0, 7.40, -0.50], fov: 32 },
+    { f: 618, pos: [-1.50, 8.05, 5], look: [-0.70, 7.30, 0], fov: 36 },
+    { f: 678, pos: [-1.38, 8.05, 4.85], look: [-0.70, 7.30, 0], fov: 36 },
+    { f: 739, pos: [-1.20, 8.05, 4.65], look: [-0.70, 7.30, 0], fov: 35 },
   ],
   s10: [
-    { f: 749, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 775, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 804, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 824, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 749, pos: [-0.30, 7.85, 4.10], look: [-0.50, 7.30, 0.50], fov: 32 },
+    { f: 786, pos: [-0.33, 7.85, 3.99], look: [-0.50, 7.30, 0.50], fov: 32 },
+    { f: 824, pos: [0, 7.85, 3.85], look: [-0.50, 7.30, 0.50], fov: 31 },
   ],
   s11: [
-    { f: 839, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 874, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 909, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40 },
+    { f: 839, pos: [1.40, 8.40, 6.60], look: [0.20, 7.30, -0.20], fov: 42 },
+    { f: 874, pos: [1.22, 8.40, 6.40], look: [0.20, 7.30, -0.20], fov: 42 },
+    { f: 909, pos: [1.70, 8.40, 6.12], look: [0.20, 7.30, -0.20], fov: 41 },
   ],
   s12: [
-    { f: 922, pos: [-3.20, 7.70, 4.60], look: [0, 7.20, -0.80], fov: 38 },
-    { f: 948, pos: [-3.60, 7.70, 5], look: [0, 7.20, -1.20], fov: 37 },
-    { f: 974, pos: [-2.40, 7.60, 3.60], look: [0, 7.40, -0.50], fov: 32 },
+    { f: 922, pos: [0.60, 8.90, 9.30], look: [0.20, 7.30, -0.20], fov: 44 },
+    { f: 948, pos: [0.54, 8.90, 9.02], look: [0.20, 7.30, -0.20], fov: 44 },
+    { f: 974, pos: [0.90, 8.90, 8.64], look: [0.20, 7.30, -0.20], fov: 43 },
   ],
   s13: [
-    { f: 988, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 1027, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 1080, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 1100, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 988, pos: [-0.30, 7.80, 4], look: [-0.50, 7.25, 0.40], fov: 32 },
+    { f: 1044, pos: [-0.33, 7.80, 3.89], look: [-0.50, 7.25, 0.40], fov: 32 },
+    { f: 1100, pos: [0, 7.80, 3.75], look: [-0.50, 7.25, 0.40], fov: 31 },
   ],
   s14: [
-    { f: 1110, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 1149, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 1189, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40 },
+    { f: 1110, pos: [0.70, 8.90, 9.30], look: [0.30, 7.30, -0.20], fov: 44 },
+    { f: 1149, pos: [0.64, 8.90, 9.02], look: [0.30, 7.30, -0.20], fov: 44 },
+    { f: 1189, pos: [1, 8.90, 8.64], look: [0.30, 7.30, -0.20], fov: 43 },
   ],
   s15: [
-    { f: 1196, pos: [-3.20, 7.70, 4.60], look: [0, 7.20, -0.80], fov: 38 },
-    { f: 1254, pos: [-3.60, 7.70, 5], look: [0, 7.20, -1.20], fov: 37 },
-    { f: 1313, pos: [-2.40, 7.60, 3.60], look: [0, 7.40, -0.50], fov: 32 },
+    { f: 1196, pos: [1.50, 8.40, 6.60], look: [0.30, 7.30, -0.20], fov: 42 },
+    { f: 1254, pos: [1.32, 8.40, 6.40], look: [0.30, 7.30, -0.20], fov: 42 },
+    { f: 1313, pos: [1.80, 8.40, 6.12], look: [0.30, 7.30, -0.20], fov: 41 },
   ],
   s16: [
-    { f: 1326, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 1342, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 1354, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 1374, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 1326, pos: [-0.60, 7.30, 5.70], look: [0.20, 6.55, 0.70], fov: 36 },
+    { f: 1350, pos: [-0.48, 7.30, 5.55], look: [0.20, 6.55, 0.70], fov: 36 },
+    { f: 1374, pos: [-0.30, 7.30, 5.35], look: [0.20, 6.55, 0.70], fov: 35 },
   ],
   s17: [
-    { f: 1385, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 1406, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 1427, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40 },
+    { f: 1385, pos: [1.40, 7.65, 7.50], look: [0.20, 6.55, 0.70], fov: 42 },
+    { f: 1406, pos: [1.22, 7.65, 7.30], look: [0.20, 6.55, 0.70], fov: 42 },
+    { f: 1427, pos: [1.70, 7.65, 7.02], look: [0.20, 6.55, 0.70], fov: 41 },
   ],
   s18: [
-    { f: 1437, pos: [-3.20, 7.70, 4.60], look: [0, 7.20, -0.80], fov: 38 },
-    { f: 1479, pos: [-3.60, 7.70, 5], look: [0, 7.20, -1.20], fov: 37 },
-    { f: 1521, pos: [-2.40, 7.60, 3.60], look: [0, 7.40, -0.50], fov: 32 },
+    { f: 1437, pos: [0.10, 8.10, 4.10], look: [0.90, 7.35, -0.90], fov: 36 },
+    { f: 1479, pos: [0.22, 8.10, 3.95], look: [0.90, 7.35, -0.90], fov: 36 },
+    { f: 1521, pos: [0.40, 8.10, 3.75], look: [0.90, 7.35, -0.90], fov: 35 },
   ],
   s19: [
-    { f: 1533, pos: [-1.60, 7.55, 3.40], look: [-0.90, 7.45, 0.40], fov: 34 },
-    { f: 1585, pos: [-2.20, 7.60, 4.20], look: [-0.90, 7.40, 0.20], fov: 36 },
-    { f: 1664, pos: [-7.50, 9, 9], look: [0, 6.90, -2.50], fov: 44 },
-    { f: 1684, pos: [-8, 9.10, 9.40], look: [0, 6.90, -2.50], fov: 45 },
+    { f: 1533, pos: [1.10, 7.90, 2.70], look: [0.90, 7.35, -0.90], fov: 32 },
+    { f: 1608, pos: [1.07, 7.90, 2.59], look: [0.90, 7.35, -0.90], fov: 32 },
+    { f: 1684, pos: [1.40, 7.90, 2.45], look: [0.90, 7.35, -0.90], fov: 31 },
   ],
   akhir: [
-    { f: 1699, pos: [-8.50, 8.20, 8.50], look: [0, 6.90, -4], fov: 42 },
-    { f: 1721, pos: [-6, 7.90, 7], look: [0.50, 6.90, -3], fov: 41 },
-    { f: 1744, pos: [-5.50, 7.90, 6.80], look: [0.50, 6.90, -3], fov: 40, roll: -3 },
+    { f: 1699, pos: [2.10, 8.45, 5.90], look: [0.90, 7.35, -0.90], fov: 42 },
+    { f: 1721, pos: [1.92, 8.45, 5.70], look: [0.90, 7.35, -0.90], fov: 42 },
+    { f: 1744, pos: [2.40, 8.45, 5.42], look: [0.90, 7.35, -0.90], fov: 41, roll: -3 },
   ],
 };
 const KICKS = [{ f: 1699, a: 0.05 }];
@@ -180,7 +173,7 @@ export const camAt = (f) => {
   }
   for (const k of KICKS) { const d = f - k.f; if (d >= 0 && d < 7) { const s = (d % 2 ? -1 : 1) * k.a * (1 - d / 7); c.look = [c.look[0], c.look[1] + s * 3, c.look[2] + s * 2]; c.roll = (c.roll || 0) + s * 20; } }
   // flash putih saat lompat waktu ke malam
-  c.flash = f >= 1326 && f < 1326 + 6 ? (1 - (f - 1326) / 6) * 0.85 : 0;
+  c.flash = f >= 1699 && f < 1699 + 6 ? (1 - (f - 1699) / 6) * 0.85 : 0;
   c.shadowAt = [0, DECK, -1];
   return c;
 };
@@ -188,7 +181,7 @@ export const camAt = (f) => {
 // ---------- lens ----------
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const focus = S.id === 'hook' ? [-0.9, 7.45, 0.4] : [0, 7.0, -2];
+  const focus = S.focus || [0, 7.0, -2]; // fokus adegan (bukan titik tetap)
   return { focus: dist(C.pos, focus), cinf: 10 };
 };
 
@@ -197,8 +190,8 @@ export const worldAt = (f) => {
   const S = shotAt(f);
   const night = S.light === 'night';
   let doors = 0;
-  if (f >= 1326) doors = smooth(ramp(f, 1326, 1326 + 60));
-  return { night, doors, sign: 0, tear: 0, helmet: null };
+  if (f >= 1699) doors = smooth(ramp(f, 1699, 1699 + 60));
+  return { night, doors, sign: 0, tear: 0, helmet: null, scene: S.scene };
 };
 
 // ---------- actors (2D cards) ----------
@@ -209,163 +202,107 @@ export const actorsAt = (f, T) => {
   const folk = (who, o, pos, extra = {}) => out.push(R(T, who, { seed: o.seed || 11, blink: blinkAt(f, o.seed || 11), ...o }, pos, { tint, ...extra }));
   switch (S.id) {
     case 'hook': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'up', R: 'up', bob: singBob(f, 11) }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'stern', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'smile', L: 'hang', R: 'wave', wv: q(f * 0.4, 1) }, [-0.90, DECK, 0.40]);
+      folk('ibuPasar', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, 0]);
       break;
     }
     case 's2': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'point' }, [0.70, DECK, 0.40]);
+      folk('ibuPasar', { seed: 22, expr: 'shock', L: 'hang', R: 'hang' }, [-1.80, DECK, -0.30]);
       break;
     }
     case 's3': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('guru', { seed: 21, expr: 'pained', L: 'hip', R: 'hip', headTilt: 8 }, [-0.90, DECK, 0.40]);
+      folk('pedagang', { seed: 11, expr: 'nervous', L: 'hang', R: 'hang' }, [1, DECK, -0.50]);
       break;
     }
     case 's4': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('ibuPasar', { seed: 21, expr: 'stern', L: 'hang', R: 'point' }, [-1.30, DECK, 0.30]);
+      folk('pedagang', { seed: 11, expr: 'nervous', L: 'belly', R: 'hang' }, [0.60, DECK, 0.30]);
       break;
     }
     case 's5': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('ibuPasar', { seed: 21, expr: 'smile', L: 'hang', R: 'hang' }, [-1.30, DECK, 0.30]);
+      folk('pedagang', { seed: 11, expr: 'relief', L: 'hang', R: 'hang' }, [0.60, DECK, 0.30]);
       break;
     }
     case 's6': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'smile', L: 'up', R: 'up' }, [-0.90, DECK, 0.40]);
+      folk('ibuPasar', { seed: 22, expr: 'smile', L: 'hang', R: 'wave', wv: q(f * 0.4, 1) }, [0.80, DECK, 0.20]);
       break;
     }
     case 's7': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'nervous', L: 'hang', R: 'point' }, [0.70, DECK, 0.40]);
+      folk('ibuPasar', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.80, DECK, -0.30]);
       break;
     }
     case 's8': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'nervous', L: 'hang', R: 'point' }, [0.70, DECK, 0.40]);
+      folk('ibuPasar', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.80, DECK, -0.30]);
       break;
     }
     case 's9': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      const wx = -3.20 + (2.20 - -3.20) * smooth(ramp(f, 618, 739));
+      folk('guru', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang', step: (f - 618) * 0.08 }, [wx, DECK, -0.60]);
+      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang' }, [-0.90, DECK, 0.40]);
       break;
     }
     case 's10': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('guru', { seed: 21, expr: 'nervous', L: 'cross', R: 'cross', headTilt: 14 }, [-0.90, DECK, 0.40]);
+      folk('ibuPasar', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [1, DECK, -0.60]);
       break;
     }
     case 's11': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      mayor({ seed: 3, expr: 'grin', L: 'hang', R: 'up' }, [1.10, DECK, -0.70]);
+      folk('guru', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1, DECK, 0.30]);
       break;
     }
     case 's12': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      mayor({ seed: 3, expr: 'grin', L: 'hang', R: 'up' }, [1.10, DECK, -0.70]);
+      folk('guru', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1, DECK, 0.30]);
       break;
     }
     case 's13': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pakRT', { seed: 21, expr: 'neutral', L: 'cross', R: 'cross', headTilt: 14 }, [-0.90, DECK, 0.40]);
+      folk('guru', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -0.60]);
       break;
     }
     case 's14': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      const wx = 1.10 + (3.20 - 1.10) * (1 - smooth(ramp(f, 1146, 1189)));
+      mayor({ seed: 3, expr: 'stern', L: 'hang', R: 'up', step: (f - 1146) * 0.08 }, [wx, DECK, -0.70]);
+      folk('guru', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.20, DECK, 0.20]);
+      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang' }, [-0.20, DECK, 0.50]);
       break;
     }
     case 's15': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      mayor({ seed: 3, expr: 'stern', L: 'hang', R: 'up' }, [1.10, DECK, -0.70]);
+      folk('guru', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.20, DECK, 0.20]);
+      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang' }, [-0.20, DECK, 0.50]);
       break;
     }
     case 's16': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('ibuPasar', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang', headTilt: 12, tilt: 10 }, [0.20, DECK, -0.30]);
+      folk('pedagang', { seed: 11, expr: 'smile', L: 'hang', R: 'hang' }, [-1.40, DECK, -0.40]);
       break;
     }
     case 's17': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('ibuPasar', { seed: 21, expr: 'shock', L: 'cheek', R: 'hang', headTilt: 10, tilt: 6 }, [0.20, DECK, -0.30]);
+      folk('pedagang', { seed: 11, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.40, DECK, -0.40]);
       break;
     }
     case 's18': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'up' }, [0.30, DECK, 0.20]);
+      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.30, DECK, -0.40]);
       break;
     }
     case 's19': {
-      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'neutral', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'up' }, [0.30, DECK, 0.20]);
+      folk('satpam', { seed: 22, expr: 'neutral', L: 'hang', R: 'hang' }, [-1.30, DECK, -0.40]);
       break;
     }
     case 'akhir': {
-      folk('pedagang', { seed: 11, expr: 'shock', L: 'cheek', R: 'hang', bob: 0 }, [-0.9, DECK, 0.4]);
-      mayor({ expr: 'nervous', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);
-      folk('pakRT', { seed: 21, expr: 'nervous', L: 'cheek', R: 'hang' }, [-2.20, DECK, -1.70]);
-      folk('satpam', { seed: 22, expr: 'nervous', L: 'cheek', R: 'hang' }, [0.90, DECK, -1.70]);
-      folk('guru', { seed: 23, expr: 'nervous', L: 'cheek', R: 'hang' }, [-1.60, DECK, -2.80]);
+      folk('pedagang', { seed: 11, expr: 'shock', L: 'cheek', R: 'hang' }, [0.30, DECK, 0.20]);
+      folk('satpam', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.30, DECK, -0.40]);
       break;
     }
   }
@@ -382,35 +319,37 @@ const note = (f, f0, x, y, z, dur, col, T) => {
 export const fxAt = (f, T) => {
   const S = shotAt(f), out = [];
   const push = (e) => { if (e) out.push(e); };
-  if (S.id === 'hook') push(note(f, 5, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 'hook') push(note(f, 5, -0.50, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 'hook') for (let i = 0; i < 3; i++) { const t = ((f - 0) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's2') push(note(f, 43, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's2') push(note(f, 43, -0.70, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's2') for (let i = 0; i < 3; i++) { const t = ((f - 38) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's3') push(note(f, 223, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's3') push(note(f, 223, -0.50, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's3') for (let i = 0; i < 3; i++) { const t = ((f - 218) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's4') push(note(f, 288, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's4') push(note(f, 288, -0.30, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's4') for (let i = 0; i < 3; i++) { const t = ((f - 283) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's5') push(note(f, 350, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's5') push(note(f, 350, -0.30, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's5') for (let i = 0; i < 3; i++) { const t = ((f - 345) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's6') push(note(f, 414, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's6') push(note(f, 414, -0.30, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's6') for (let i = 0; i < 3; i++) { const t = ((f - 409) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's7') push(note(f, 467, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's7') push(note(f, 467, -0.70, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's7') for (let i = 0; i < 3; i++) { const t = ((f - 462) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's8') push(note(f, 554, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's8') push(note(f, 554, -0.70, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's8') for (let i = 0; i < 3; i++) { const t = ((f - 549) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's9') push(note(f, 623, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's9') push(note(f, 623, -0.70, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's9') for (let i = 0; i < 3; i++) { const t = ((f - 618) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's10') push(note(f, 754, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's10') push(note(f, 754, -0.50, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   if (S.id === 's10') for (let i = 0; i < 3; i++) { const t = ((f - 749) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
-  if (S.id === 's11') push(note(f, 844, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's12') push(note(f, 927, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's13') push(note(f, 993, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's14') push(note(f, 1115, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's15') push(note(f, 1201, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's16') push(note(f, 1331, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's17') push(note(f, 1390, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's18') push(note(f, 1442, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 's19') push(note(f, 1538, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
-  if (S.id === 'akhir') push(note(f, 1704, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's11') push(note(f, 844, 0.20, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's11') for (let i = 0; i < 3; i++) { const t = ((f - 839) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
+  if (S.id === 's12') push(note(f, 927, 0.20, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's12') for (let i = 0; i < 3; i++) { const t = ((f - 922) * 0.012 + i / 3) % 1; out.push(FX('leaf' + i, (p) => T.fxLeaf(p, ['#d9822b', '#c4452c', '#e6b13a'][i % 3]), [-6 + t * 10, DECK + 3.0 - t * 2.6, -1.5 + i * 0.5], 0.12, { roll: q(t * 8 + i, 1) })); }
+  if (S.id === 's13') push(note(f, 993, -0.50, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's14') push(note(f, 1115, 0.30, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's15') push(note(f, 1201, 0.30, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's16') push(note(f, 1331, 0.20, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's17') push(note(f, 1390, 0.20, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's18') push(note(f, 1442, 0.90, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 's19') push(note(f, 1538, 0.90, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
+  if (S.id === 'akhir') push(note(f, 1704, 0.90, DECK + 2.3, 0.7, 110, '#2a4a7a', T));
   return out;
 };

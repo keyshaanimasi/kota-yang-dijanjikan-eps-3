@@ -22,6 +22,209 @@
 //   Rumah di baris jauh (z -11 ke bawah) dan samping (x +-17), tidak di tengah.
 // - Jangan letakkan tiang/pagar melintasi wajah karakter.
 
+// ---------- props adegan (satu adegan per shot, v2.1) ----------
+// Perbaikan 30 Nov 2026 setelah Papa menolak Eps 3 "Harga di Pasar":
+// semua shot dulu memakai satu alun-alun yang sama tanpa props cerita.
+// Semua prop di sini dibangun SEKALI, disembunyikan, lalu
+// bangunPropsAdegan.update(S, f) hanya menampilkan prop milik S.scene
+// (scene diisi story.js -> worldAt). Posisi prop SELARAS dengan tabel
+// ADEGAN di tools/generate_story.py (fokus + pemeran di sana).
+// TANPA TULISAN (aman dari teks terbalik): papan harga pakai baris
+// warna + panah merah naik; pengumuman pakai kertas + garis + segel.
+// Panggung: (0, DECK, -0.5); kamera selatan (z +). Prop tidak boleh
+// berdiri di antara kamera dan tokoh (z > 1) kecuali sengaja di depan
+// dada tokoh (uang/buku/dompet, z 0.9, kecil, di tangan).
+export function papanHarga(ctx, x = -1.3, z = -1.7) {
+  const { THREE, add, tbox, box, M, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  for (const s of [-1, 1]) add(tbox(0.14, 2.3, 0.14, 1), M.beamDark, s * 0.8, 1.15, 0, g);
+  add(tbox(1.7, 1.25, 0.08, 1), M.wood, 0, 1.55, 0, g);
+  add(tbox(1.7, 0.18, 0.09, 1), M.red, 0, 2.08, 0, g); // lis merah atas
+  // baris-baris harga (garis warna, seperti daftar tulisan) + panah naik
+  const rows = [["#e8e0c8", 1.35], ["#d9a441", 1.2], ["#5d8a3a", 1.35], ["#b8282b", 1.1]];
+  rows.forEach(([col, w], i) => {
+    const y = 1.85 - i * 0.25;
+    add(box(w, 0.13, 0.02), toon({ color: col }), -0.1, y, 0.05, g, { cast: false });
+    const cone = add(new THREE.ConeGeometry(0.09, 0.24, 4), M.red, 0.62, y, 0.06, g, { cast: false });
+    cone.rotation.y = Math.PI / 4;
+    add(box(0.05, 0.12, 0.02), M.red, 0.62, y - 0.16, 0.06, g, { cast: false });
+  });
+  for (const [cx, cz] of [[-0.5, 0.3], [0, 0.35], [0.5, 0.3]])
+    add(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 12), toon({ color: "#d9a441" }), cx, 0.02, cz, g, { cast: false });
+  return g;
+}
+
+// Kios dekat panggung (kiosPasar biasa berdiri jauh di tepi alun-alun).
+// Dipakai adegan pasar_pagi + tawar. Dagangan: tumpukan cabai/tomat.
+export function kiosDekat(ctx, x = -2.8, z = -2.6) {
+  const g = kiosPasar(ctx, x, z, "#b8282b");
+  const { THREE, add, toon } = ctx;
+  const pile = [["#c0392b", -0.9], ["#c0392b", -0.6], ["#5d8a3a", -0.75], ["#d9a441", 0.7], ["#c0392b", 0.9]];
+  pile.forEach(([col, dx], i) => {
+    const s = add(new THREE.SphereGeometry(0.09, 8, 8), toon({ color: col }), dx, 1.16 + (i % 2) * 0.08, (i % 3 - 1) * 0.12, g, { cast: false });
+    s.scale.y = 0.8;
+  });
+  return g;
+}
+
+// Uang di tangan: kipas 4 lembar hijau di depan dada guru (z 0.95).
+export function tumpukUang(ctx, x = -0.9, z = 0.95) {
+  const { THREE, add, box, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  const green = toon({ color: "#6a9a3a" }), dark = toon({ color: "#3f6b2a" });
+  [-0.35, -0.12, 0.12, 0.35].forEach((rz, i) => {
+    const n = add(box(0.36, 0.17, 0.012), green, -0.06 + i * 0.04, 1.18, i * 0.012, g, { cast: false });
+    n.rotation.z = rz;
+    add(box(0.05, 0.17, 0.014), dark, -0.06 + i * 0.04, 1.18, i * 0.012 + 0.002, g, { cast: false }).rotation.z = rz;
+  });
+  for (const s of [-1, 1])
+    add(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12), toon({ color: "#d9a441" }), s * 0.15, 1.0, 0.02, g, { cast: false }).rotation.x = Math.PI / 2;
+  return g;
+}
+
+// Dompet kosong di tangan guru + satu koin di tanah (gaji tidak naik).
+// Dompet MENGHADAP kamera (seperti kartu di depan dada) — versi lama
+// kotaknya telentang menghadap ke atas, dari depan cuma terlihat seperti
+// papan kayu melintang di dada guru (ketahuan di stills Eps 3, f0243).
+export function dompetKosong(ctx, x = -0.9, z = 0.9) {
+  const { THREE, add, box, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  const luar = add(box(0.36, 0.26, 0.03), toon({ color: "#5a3b2a" }), 0, 1.15, 0, g, { cast: false });
+  luar.rotation.x = -0.2;
+  const dalam = add(box(0.3, 0.2, 0.032), toon({ color: "#8a5a3a" }), 0, 1.15, 0.002, g, { cast: false });
+  dalam.rotation.x = -0.2;
+  add(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12), toon({ color: "#d9a441" }), 0.35, 0.02, 0.35, g, { cast: false });
+  return g;
+}
+
+// Buku kecil di tangan Pak RT (sampul + halaman, miring seperti dibaca).
+export function bukuKecil(ctx, x = -0.9, z = 0.9) {
+  const { THREE, add, box, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  const cover = add(box(0.42, 0.04, 0.55), toon({ color: "#7a2a2a" }), 0, 1.12, 0, g, { cast: false });
+  cover.rotation.set(-0.45, 0, 0.12);
+  const pages = add(box(0.38, 0.035, 0.51), toon({ color: "#f6ecd2" }), 0, 1.15, 0.01, g, { cast: false });
+  pages.rotation.set(-0.45, 0, 0.12);
+  return g;
+}
+
+// Pot cabai: pot tanah liat + (berisi ? semak + cabai merah : ranting layu).
+export function potCabai(ctx, berisi = true, x = 0.2, z = 0.9) {
+  const { THREE, add, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  add(new THREE.CylinderGeometry(0.34, 0.26, 0.5, 12), toon({ color: "#b06a3a" }), 0, 0.25, 0, g);
+  add(new THREE.CylinderGeometry(0.36, 0.36, 0.08, 12), toon({ color: "#96522a" }), 0, 0.5, 0, g);
+  add(new THREE.CylinderGeometry(0.3, 0.3, 0.05, 12), toon({ color: "#3a2a1a" }), 0, 0.52, 0, g, { cast: false });
+  if (berisi) {
+    const bush = add(new THREE.SphereGeometry(0.32, 10, 8), toon({ color: "#4a7a2a" }), 0, 0.75, 0, g);
+    bush.scale.y = 0.75;
+    [[-0.15, 0.9, 0.1], [0.12, 0.95, -0.08], [0.05, 0.82, 0.18], [-0.05, 1.0, 0.05], [0.2, 0.85, 0.12]].forEach(([cx, cy, cz]) =>
+      add(new THREE.SphereGeometry(0.06, 8, 8), toon({ color: "#c0392b" }), cx, cy, cz, g, { cast: false }));
+  } else {
+    for (const [rx, rz] of [[0.2, 0.1], [-0.15, 0.2], [0.05, -0.2]]) {
+      const st = add(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 6), toon({ color: "#6a4a2a" }), 0, 0.68, 0, g, { cast: false });
+      st.rotation.set(rx, 0, rz);
+    }
+  }
+  return g;
+}
+
+// Papan pengumuman: papan kayu + kertas putih (garis-garis + segel merah).
+export function papanPengumuman(ctx, x = 1.7, z = -1.3) {
+  const { THREE, add, tbox, box, M, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  for (const s of [-1, 1]) add(tbox(0.12, 2.4, 0.12, 1), M.beamDark, s * 0.55, 1.2, 0, g);
+  add(tbox(1.3, 1.5, 0.08, 1), M.wood, 0, 1.6, 0, g);
+  add(box(0.75, 1.0, 0.02), toon({ color: "#f6ecd2" }), 0, 1.65, 0.06, g, { cast: false });
+  [1.95, 1.8, 1.65, 1.5].forEach((y) =>
+    add(box(0.55, 0.05, 0.01), toon({ color: "#4a4038" }), -0.05, y, 0.07, g, { cast: false }));
+  add(new THREE.CylinderGeometry(0.09, 0.09, 0.02, 12), M.red, 0.2, 1.3, 0.07, g, { cast: false }).rotation.x = Math.PI / 2;
+  return g;
+}
+
+// Lubang jalan: lubang gelap + genangan kecil di dalamnya + retakan.
+export function lubangJalan(ctx, x = 0, z = 0.7) {
+  const { THREE, add, box, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  const hole = add(new THREE.CircleGeometry(0.85, 20), toon({ color: "#1e1714" }), 0, 0.03, 0, g, { cast: false });
+  hole.rotation.x = -Math.PI / 2;
+  const rim = add(new THREE.TorusGeometry(0.9, 0.08, 8, 20), toon({ color: "#6a5a44" }), 0, 0.03, 0, g, { cast: false });
+  rim.rotation.x = -Math.PI / 2;
+  const puddle = add(new THREE.CircleGeometry(0.3, 12), toon({ color: "#3a6a8a" }), 0.2, 0.04, -0.1, g, { cast: false });
+  puddle.rotation.x = -Math.PI / 2;
+  [[0.3, 0], [-0.4, 1.1], [0.1, 2.2]].forEach(([ry, a]) => {
+    const c = add(box(0.5, 0.01, 0.06), toon({ color: "#2a2018" }), Math.cos(a) * 1.1, 0.035, Math.sin(a) * 1.1, g, { cast: false });
+    c.rotation.y = ry;
+  });
+  return g;
+}
+
+// Genangan banjir di lantai panggung + payung merah di atas pedagang.
+export function genanganBanjir(ctx, x = 0, z = 0.6) {
+  const { THREE, add, box, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  const water = add(new THREE.PlaneGeometry(5, 3), toon({ color: "#4a86b8" }), 0, 0.04, 0, g, { cast: false });
+  water.rotation.x = -Math.PI / 2;
+  [[-1.2, -0.5], [0.8, 0.4], [1.5, -0.8]].forEach(([cx, cz]) =>
+    add(box(1.2, 0.01, 0.08), toon({ color: "#8ab8d8" }), cx, 0.05, cz, g, { cast: false }));
+  const umb = add(new THREE.ConeGeometry(0.75, 0.35, 8), toon({ color: "#c0392b" }), -0.9, 2.7, 0.0, g, { cast: false });
+  add(new THREE.CylinderGeometry(0.03, 0.03, 0.5, 6), toon({ color: "#6a4a2a" }), -0.9, 2.5, 0.0, g, { cast: false });
+  return g;
+}
+
+// Meja kecil + tumpukan surat (urus surat): kertas putih + stempel merah.
+export function tumpukSurat(ctx, x = 0.9, z = -0.9) {
+  const { THREE, add, tbox, box, M, world, DECK, toon } = ctx;
+  const g = new THREE.Group(); g.position.set(x, DECK, z); world.add(g);
+  add(tbox(1.2, 0.08, 0.7, 1), M.wood, 0, 0.8, 0, g);
+  for (const [sx, sz] of [[-0.5, -0.25], [0.5, -0.25], [-0.5, 0.25], [0.5, 0.25]])
+    add(tbox(0.08, 0.8, 0.08, 1), M.beamDark, sx, 0.4, sz, g);
+  [0.86, 0.89, 0.92].forEach((y, i) => {
+    const p = add(box(0.5, 0.03, 0.65), toon({ color: "#f6ecd2" }), 0, y, 0, g, { cast: false });
+    p.rotation.y = (i - 1) * 0.12;
+  });
+  add(box(0.12, 0.05, 0.12), M.red, 0.1, 0.96, 0.1, g, { cast: false });
+  return g;
+}
+
+// Meja rapat: meja wali kota + kotak-kotak snack di atasnya.
+export function mejaRapat(ctx, x = 0, z = -0.8) {
+  const { add, box, toon } = ctx;
+  const { desk } = mejaWaliKota(ctx, x, z);
+  const snacks = [["#d9a441", -0.5], ["#b8282b", 0], ["#2c5a8a", 0.5]];
+  snacks.forEach(([col, dx]) =>
+    add(box(0.28, 0.18, 0.2), toon({ color: col }), dx, 0.98, 0.12, desk, { cast: false }));
+  return desk;
+}
+
+// ---------- semua props adegan ----------
+// Dipanggil sekali di main.js; update(S, f) menampilkan hanya prop
+// milik adegan aktif (S.scene). Prop yang tidak dipakai tetap
+// tersembunyi — dunia lain (kota/pasar/...) tidak terganggu.
+export function bangunPropsAdegan(ctx) {
+  const groups = [
+    { id: "papanHarga", scenes: ["papan_harga", "alasan"], g: papanHarga(ctx) },
+    { id: "kiosDekat", scenes: ["pasar_pagi", "tawar"], g: kiosDekat(ctx) },
+    { id: "uang", scenes: ["hitung_uang"], g: tumpukUang(ctx) },
+    { id: "dompet", scenes: ["gaji"], g: dompetKosong(ctx) },
+    { id: "buku", scenes: ["buku"], g: bukuKecil(ctx) },
+    { id: "potCabai", scenes: ["pot"], g: potCabai(ctx, true) },
+    { id: "potKosong", scenes: ["pot_hilang"], g: potCabai(ctx, false) },
+    { id: "papanPengumuman", scenes: ["pengumuman"], g: papanPengumuman(ctx) },
+    { id: "lubangJalan", scenes: ["jalan"], g: lubangJalan(ctx) },
+    { id: "genanganBanjir", scenes: ["banjir"], g: genanganBanjir(ctx) },
+    { id: "tumpukSurat", scenes: ["surat"], g: tumpukSurat(ctx) },
+    { id: "mejaRapat", scenes: ["rapat"], g: mejaRapat(ctx) },
+  ];
+  for (const p of groups) p.g.visible = false;
+  return {
+    groups,
+    update(S, f) {
+      for (const p of groups) p.g.visible = p.scenes.includes(S.scene);
+    },
+  };
+}
+
 // ---------- rumah ----------
 export function rumah(ctx, x, z, w, d, h, rot, mat) {
   const { add, tbox, box, M, world, DECK } = ctx;

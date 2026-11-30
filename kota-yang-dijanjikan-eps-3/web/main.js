@@ -97,6 +97,9 @@ const DECK = 6;
 const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') } };
 const world = new THREE.Group(); scene.add(world);
 const dunia = ID.bangunKota({ THREE, add, tbox, box, M, P, world, DECK, rx, toon });
+// Props adegan (v2.1): dibangun sekali, hanya adegan aktif yang tampil.
+// worldAt (story.js) mengisi S.scene; update-nya dipanggil di worldState.
+const propsAdegan = ID.bangunPropsAdegan({ THREE, add, tbox, box, M, P, world, DECK, rx, toon });
 const clouds = ID.bangunLangit({ THREE, P, scene, T });
 
 // ---------- helmet prop (3D) ----------
@@ -205,6 +208,7 @@ function placeSun(L, focus) {
 
 function worldState(S, f) {
   dunia.update(S, f);
+  propsAdegan.update(S, f);
   waterU.t.value = f / 30;
 }
 

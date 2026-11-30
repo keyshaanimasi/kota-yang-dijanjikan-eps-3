@@ -13,9 +13,18 @@ Usage:
 Aturan:
 - Satu shot per frasa; frasa < 1,2 dtk digabung ke shot sebelumnya
   (kalau shot itu masih < 6 dtk). Shot pertama = hook, terakhir = akhir.
-- Cahaya: paruh pertama siang, seperempat berikut golden, sisanya malam.
-- Kamera: pola A (close-up tokoh -> wide), B (wide -> dorong masuk),
-  C (dua tokoh, geser pelan), bergantian. Shot terakhir dorong + roll -3.
+- ADEGAN PER SHOT (v2.1, 30 Nov 2026 — perbaikan setelah Papa menolak
+  Eps 3 "Harga di Pasar"): tiap shot diklasifikasi dari teks frasanya
+  (kata kunci Bahasa Indonesia, tabel ADEGAN) menjadi satu tipe adegan:
+  props yang tampil, fokus kamera, dan pemeran + aksinya. Shot tanpa
+  kata kunci MEWARISI adegan shot sebelumnya (kelanjutan kalimat),
+  bukan kembali ke alun-alun. Dua shot berurutan tidak boleh memakai
+  framing kamera yang sama.
+- Cahaya: siang -> golden -> malam HANYA di shot terakhir (malam tidak
+  pernah di tengah cerita siang).
+- Kamera: framing per adegan (dekat/tengah/lebar/samping) relatif ke titik
+  fokus adegan; di dalam satu shot kamera hanya dorong masuk pelan (~7%),
+  TIDAK ayun bolak-balik antar posisi jauh seperti pola A/B/C dulu.
 - Tokoh pertama = tokoh utama di tengah panggung (-0.9, DECK, 0.4);
   tokoh lain di kiri/kanan dalam depth. 'mayor' selalu di kanan (1.1, -0.7).
 - Musik: march Am-F-G-E sampai shot terakhir, lalu pad lembut.
@@ -29,6 +38,284 @@ VALID_TOKOH = ["pedagang", "ibuPasar", "guru", "anakSekolah", "kakek", "nenek",
                "civA", "civB", "civC", "workA", "workB", "legion", "old", "toga"]
 DUNIA = {"kota": "bangunKota", "pasar": "bangunPasar",
          "sekolah": "bangunSekolah", "desa": "bangunDesa"}
+
+# ================= ADEGAN PER SHOT =================
+# Satu adegan berbeda per shot — perbaikan 30 Nov 2026 setelah Papa
+# menolak Eps 3 "Harga di Pasar": videonya cuma satu alun-alun yang sama,
+# kamera ayun bolak-balik (pola A/B/C), tokoh berdiri diam, tidak ada
+# kios/papan harga/pot cabai/buku/pengumuman, dan malam datang terlalu cepat.
+#
+# Cara kerja: teks tiap shot dicocokkan dengan "kunci" (regex Bahasa
+# Indonesia, urutan = prioritas, yang pertama cocok menang). Tiap adegan
+# menentukan: props yang tampil (dibangun sekali di
+# presets/dunia-indonesia.js bangunPropsAdegan, disembunyikan kecuali
+# adegan itu aktif), titik fokus kamera, framing yang disukai, dan
+# pemeran + aksinya (pose roman.js yang sudah ada: L/R 'up'/'point'/
+# 'reach'/'cross'/'hip'/'belly'/'cheek'/'wave'/'hang', headTilt, tilt,
+# step untuk berjalan).
+#
+# GENERIK, bukan hardcode Eps 3: episode lain (jalan berlubang, banjir,
+# urus surat, rapat) ikut kebagian lewat adegan jalan/banjir/surat/rapat.
+# "fokus": [x, y-relatif-DECK, z] — titik yang disorot kamera.
+# "pemeran": siapa boleh "hero" (= tokoh[0]), "mayor", atau nama karakter
+#   OUTFITS — termasuk yang tidak ada di daftar tokoh episode (mis.
+#   ibuPasar di Eps 3): itu tokoh adegan, bukan tokoh utama, dan tetap
+#   digambar dari OUTFITS yang sama jadi gayanya konsisten.
+# "masuk"/"lewat": tokoh berjalan masuk/melintas; "pemicu" = regex frasa
+#   yang memicu gerakannya, "dari"/"ke" = posisi x awal/akhir.
+# "varian": (regex, override pemeran) — adegan yang sama dengan ekspresi
+#   berbeda, mis. menawar (tegang) vs mengalah (lega).
+ADEGAN = [
+    {"id": "pengumuman", "label": "Pengumuman ditempel",
+     "kunci": [r"pengumuman", r"menempel", r"ditempel"],
+     "props": ["papanPengumuman"], "fokus": [0.9, 1.35, -0.9],
+     "framing": ["tengah", "dekat", "lebar"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [0.3, 0.2], "expr": "neutral", "L": "hang", "R": "up"},
+         {"siapa": "satpam", "pos": [-1.3, -0.4], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "pot_hilang", "label": "Pot cabai dicuri",
+     "kunci": [r"dicolong", r"dicuri", r"hilang"],
+     "props": ["potKosong"], "fokus": [0.2, 0.55, 0.7],
+     "framing": ["dekat", "tengah", "lebar"],
+     "pemeran": [
+         {"siapa": "ibuPasar", "pos": [0.2, -0.3], "expr": "shock", "L": "cheek", "R": "hang", "tilt": 6, "headTilt": 10},
+         {"siapa": "pedagang", "pos": [-1.4, -0.4], "expr": "nervous", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "walikota", "label": "Wali kota datang / bicara",
+     "kunci": [r"wali kota", r"walikota", r"\bmayor\b", r"secukupnya"],
+     "props": [], "fokus": [0.3, 1.3, -0.2],
+     "framing": ["lebar", "jauh"],
+     "masuk": {"siapa": "mayor", "pemicu": r"datang", "dari": 3.2},
+     "pemeran": [
+         {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "stern", "L": "hang", "R": "up"},
+         {"siapa": "guru", "pos": [-1.2, 0.2], "expr": "nervous", "L": "hang", "R": "hang"},
+         {"siapa": "pedagang", "pos": [-0.2, 0.5], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "pot", "label": "Menanam cabai di pot",
+     "kunci": [r"menanam", r"pot cabai", r"\bpot\b"],
+     "props": ["potCabai"], "fokus": [0.2, 0.55, 0.7],
+     "framing": ["tengah", "dekat", "lebar"],
+     "pemeran": [
+         {"siapa": "ibuPasar", "pos": [0.2, -0.3], "expr": "neutral", "L": "hang", "R": "hang", "tilt": 10, "headTilt": 12},
+         {"siapa": "pedagang", "pos": [-1.4, -0.4], "expr": "smile", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "buku", "label": "Pak RT mencatat di buku",
+     "kunci": [r"buku", r"mencatat", r"catat"],
+     "props": ["buku"], "fokus": [-0.5, 1.25, 0.4],
+     "framing": ["dekat", "tengah", "lebar"],
+     "pemeran": [
+         {"siapa": "pakRT", "pos": [-0.9, 0.4], "expr": "neutral", "L": "cross", "R": "cross", "headTilt": 14},
+         {"siapa": "guru", "pos": [0.9, -0.6], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "hitung_uang", "label": "Guru menghitung uang",
+     "kunci": [r"menghitung uang", r"hitung.*uang", r"uang belanja"],
+     "props": ["uang"], "fokus": [-0.5, 1.3, 0.5],
+     "framing": ["dekat", "tengah", "lebar"],
+     "pemeran": [
+         {"siapa": "guru", "pos": [-0.9, 0.4], "expr": "nervous", "L": "cross", "R": "cross", "headTilt": 14},
+         {"siapa": "ibuPasar", "pos": [1.0, -0.6], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "janji", "label": "Janji naik tahun depan",
+     "kunci": [r"tahun depan", r"janji"],
+     "props": [], "fokus": [0.2, 1.3, -0.2],
+     "framing": ["lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "grin", "L": "hang", "R": "up"},
+         {"siapa": "guru", "pos": [-1.0, 0.3], "expr": "nervous", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "gaji", "label": "Gaji tidak naik",
+     "kunci": [r"gaji"],
+     "props": ["dompet"], "fokus": [-0.5, 1.2, 0.5],
+     "framing": ["dekat", "tengah", "lebar"],
+     "pemeran": [
+         {"siapa": "guru", "pos": [-0.9, 0.4], "expr": "pained", "L": "hip", "R": "hip", "headTilt": 8},
+         {"siapa": "pedagang", "pos": [1.0, -0.5], "expr": "nervous", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "tawar", "label": "Ibu pasar menawar",
+     "kunci": [r"menawar", r"tawar", r"mengalah"],
+     "props": ["kiosDekat"], "fokus": [-0.3, 1.3, -0.6],
+     "framing": ["lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "ibuPasar", "pos": [-1.3, 0.3], "expr": "stern", "L": "hang", "R": "point"},
+         {"siapa": "pedagang", "pos": [0.6, 0.3], "expr": "nervous", "L": "belly", "R": "hang"},
+     ],
+     "varian": [
+         (r"mengalah", {"pedagang": {"expr": "relief", "L": "hang", "R": "hang"},
+                        "ibuPasar": {"expr": "smile", "L": "hang", "R": "hang"}}),
+     ]},
+    {"id": "senyum", "label": "Senyum",
+     "kunci": [r"senyum"],
+     "props": [], "fokus": [-0.3, 1.4, 0.0],
+     "framing": ["dekat", "tengah", "lebar"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [-0.9, 0.4], "expr": "smile", "L": "up", "R": "up"},
+         {"siapa": "ibuPasar", "pos": [0.8, 0.2], "expr": "smile", "L": "hang", "R": "wave", "wv": True},
+     ]},
+    {"id": "lewat", "label": "Guru lewat",
+     "kunci": [r"lewat"],
+     "props": [], "fokus": [-0.7, 1.3, 0],
+     "framing": ["lebar", "jauh", "tengah"],
+     "lewat": {"siapa": "guru", "pemicu": r"lewat", "dari": -3.2, "ke": 2.2},
+     "pemeran": [
+         {"siapa": "guru", "pos": [2.2, -0.6], "expr": "neutral", "L": "hang", "R": "hang"},
+         {"siapa": "pedagang", "pos": [-0.9, 0.4], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "alasan", "label": "Alasan harga naik",
+     "kunci": [r"katanya", r"karena"],
+     "props": ["papanHarga"], "fokus": [-0.7, 1.4, -1.0],
+     "framing": ["tengah", "lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [0.7, 0.4], "expr": "nervous", "L": "hang", "R": "point"},
+         {"siapa": "ibuPasar", "pos": [-1.8, -0.3], "expr": "nervous", "L": "hang", "R": "hang"},
+     ],
+     "varian": [
+         (r"pokoknya naik", {"pedagang": {"expr": "nervous", "L": "up", "R": "up"}}),
+     ]},
+    {"id": "papan_harga", "label": "Papan harga naik",
+     "kunci": [r"papan harga", r"harga naik", r"harga.*berubah", r"cabai naik", r"bawang naik", r"telur.*naik"],
+     "props": ["papanHarga"], "fokus": [-0.7, 1.4, -1.0],
+     "framing": ["tengah", "lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [0.7, 0.4], "expr": "neutral", "L": "hang", "R": "point"},
+         {"siapa": "ibuPasar", "pos": [-1.8, -0.3], "expr": "shock", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "pasar_pagi", "label": "Pagi di pasar",
+     "kunci": [r"pagi di pasar", r"di pasar"],
+     "props": ["kiosDekat"], "fokus": [-0.5, 1.3, -0.8],
+     "framing": ["lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [-0.9, 0.4], "expr": "smile", "L": "hang", "R": "wave", "wv": True},
+         {"siapa": "ibuPasar", "pos": [0.9, 0.0], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "jalan", "label": "Jalan berlubang",
+     "kunci": [r"lubang", r"jalan.*(rusak|berlubang|diperbaiki)", r"kolam lele", r"meteran"],
+     "props": ["lubangJalan"], "fokus": [0, 0.4, 0.6],
+     "framing": ["tengah", "lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [-0.9, 0.4], "expr": "nervous", "L": "hang", "R": "point", "headTilt": 12},
+         {"siapa": "pakRT", "pos": [1.0, -0.5], "expr": "stern", "L": "hip", "R": "hang"},
+     ]},
+    {"id": "banjir", "label": "Banjir",
+     "kunci": [r"banjir", r"hujan", r"selokan", r"sungai", r"air naik"],
+     "props": ["genanganBanjir"], "fokus": [0, 1.0, 0.3],
+     "framing": ["lebar", "jauh", "tengah"],
+     "pemeran": [
+         {"siapa": "pedagang", "pos": [-0.9, 0.4], "expr": "nervous", "L": "up", "R": "up"},
+         {"siapa": "satpam", "pos": [1.0, -0.5], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "surat", "label": "Urus surat",
+     "kunci": [r"surat", r"\bktp\b", r"fotokopi", r"stempel", r"tanda tangan", r"antre", r"antri", r"nomor.*dipanggil"],
+     "props": ["tumpukSurat"], "fokus": [0.4, 1.1, -0.5],
+     "framing": ["tengah", "lebar", "jauh"],
+     "pemeran": [
+         {"siapa": "pakRT", "pos": [0.9, -0.2], "expr": "neutral", "L": "hang", "R": "point"},
+         {"siapa": "satpam", "pos": [-1.2, 0.2], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "rapat", "label": "Rapat",
+     "kunci": [r"rapat", r"anggaran", r"snack"],
+     "props": ["mejaRapat"], "fokus": [0, 1.1, -0.6],
+     "framing": ["jauh", "lebar"],
+     "pemeran": [
+         {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "stern", "L": "hang", "R": "up"},
+         {"siapa": "pedagang", "pos": [-1.0, 0.3], "expr": "nervous", "L": "hang", "R": "hang"},
+         {"siapa": "pakRT", "pos": [0.2, -0.9], "expr": "neutral", "L": "hang", "R": "hang"},
+     ]},
+    {"id": "alun", "label": "Alun-alun (umum)",
+     "kunci": [],
+     "props": [], "fokus": [0, 1.2, -0.5],
+     "framing": ["tengah", "lebar", "jauh", "samping"],
+     "pemeran": None},  # dibuat dari daftar tokoh (layout lama)
+]
+ADEGAN_BY_ID = {a["id"]: a for a in ADEGAN}
+
+# Framing kamera relatif ke titik fokus adegan (fokus = [x, y-absolut, z]).
+# Frame 9:16 sempit: lebar frame ~0.30-0.47 x jarak (tergantung fov).
+# "jarak" = jarak kamera dari fokus (sumbu z), "samping" = geser x,
+# "naik" = kamera di atas titik fokus. Di dalam satu shot kamera hanya
+# dorong masuk pelan (jarak -7%) — bukan ayun ke posisi jauh lain.
+FRAMING = {
+    "dekat":  {"fov": 32, "jarak": 3.6, "samping": 0.2, "naik": 0.55},
+    "tengah": {"fov": 36, "jarak": 5.0, "samping": -0.8, "naik": 0.75},
+    "lebar":  {"fov": 42, "jarak": 6.8, "samping": 1.2, "naik": 1.1},
+    "jauh":   {"fov": 44, "jarak": 9.5, "samping": 0.4, "naik": 1.6},
+    "samping": {"fov": 34, "jarak": 4.4, "samping": 2.2, "naik": 0.6},
+}
+DECK_Y = 6  # sama dengan DECK di story.js
+
+
+def fokus_abs(adegan):
+    fx, fy, fz = adegan["fokus"]
+    return [fx, DECK_Y + fy, fz]
+
+
+def klasifikasi_adegan(shots):
+    """Tiap shot -> adegan dari teksnya. Shot tanpa kata kunci MEWARISI
+    adegan shot sebelumnya (kelanjutan kalimat), bukan kembali ke alun."""
+    prev = ADEGAN_BY_ID["alun"]
+    for s in shots:
+        teks = s["text"].lower()
+        adegan = None
+        for cand in ADEGAN:
+            if cand["kunci"] and any(re.search(p, teks) for p in cand["kunci"]):
+                adegan = cand
+                break
+        if adegan is None:
+            adegan = prev
+        # salin supaya varian per-shot tidak mengubah tabel global
+        adegan = json.loads(json.dumps(adegan))
+        for pat, override in adegan.get("varian") or []:
+            if re.search(pat, teks):
+                for pm in adegan["pemeran"] or []:
+                    if pm["siapa"] in override:
+                        pm.update(override[pm["siapa"]])
+        s["adegan"] = adegan
+        prev = adegan
+    return shots
+
+
+def tetapkan_framing(shots):
+    """Pilih framing tiap shot dari daftar kesukaan adegannya — tidak
+    pernah sama dengan shot sebelumnya (aturan anti-bolak-balik), dan
+    daftarnya diputar per nomor shot supaya adegan yang sama di shot
+    berbeda tidak memakai framing yang sama terus (dulu s2 dan s7
+    'papan harga' tampil nyaris identik). Shot terakhir tidak boleh
+    'dekat' — cliffhanger harus menampilkan tokoh utamanya dengan jelas
+    (dulu shot akhir malam + dekat = hero di luar frame, gelap).
+    Disimpan di s['framing'] supaya PLAN.md dan story.js sama."""
+    prev = None
+    n = len(shots)
+    for i, s in enumerate(shots):
+        prefs = s["adegan"]["framing"]
+        rot = prefs[i % len(prefs):] + prefs[:i % len(prefs)]
+        if i == n - 1:
+            rot = [f for f in rot if f != "dekat"] or rot
+        s["framing"] = next((f for f in rot if f != prev), rot[0])
+        prev = s["framing"]
+    return shots
+
+
+def jendela_frasa(shot, pemicu):
+    """Frame [fa, fb] frasa yang cocok dengan regex pemicu di dalam shot
+    (diperlebar +-15 frame, minimal 45 frame) — untuk gerakan masuk.
+    Mengembalikan None kalau pemicu tidak ada di shot ini: gerakan masuk
+    HANYA boleh di shot yang mengandung frasanya. Dulu fallback-nya
+    seluruh shot, sehingga wali kota berjalan masuk LAGI di shot
+    lanjutannya (s15 Eps 3) dan di tengah shot masih di luar frame."""
+    for p in shot["phrases"]:
+        if re.search(pemicu, p["text"].lower()):
+            fa = int(round(p["s"] * FPS)) - 15
+            fb = int(round(p["e"] * FPS)) + 15
+            break
+    else:
+        return None
+    fa = max(shot["a"], fa)
+    fb = min(shot["b"], fb)
+    if fb - fa < 45:
+        mid = (fa + fb) // 2
+        fa = max(shot["a"], mid - 22)
+        fb = min(shot["b"], mid + 23)
+    return fa, fb
 
 
 def merge_shots(phrases):
@@ -50,34 +337,39 @@ def merge_shots(phrases):
 
 
 def assign_lights(shots):
+    """Siang -> golden -> malam HANYA di shot terakhir. Malam tidak pernah
+    di tengah cerita siang (perbaikan 30 Nov 2026: dulu malam mulai dari
+    detik 44 padahal cerita masih siang di pasar)."""
     n = len(shots)
     for i, s in enumerate(shots):
-        f = i / max(n, 1)
-        s["light"] = "day" if f < 0.5 else ("golden" if f < 0.75 else "night")
+        if i == n - 1 and n >= 4:
+            s["light"] = "night"
+        elif i / max(n, 1) >= 0.6:
+            s["light"] = "golden"
+        else:
+            s["light"] = "day"
     return shots
 
 
-def cam_keys(pattern, a, b):
-    """Kunci kamera per pola — posisi teruji dari proyek Kota (panggung 0, DECK, -0.5)."""
+
+
+def cam_keys_scene(focus, framing, a, b):
+    """Kunci kamera per adegan: kamera menghadap titik fokus adegan dan
+    hanya dorong masuk pelan (jarak -7%) selama shot. Tidak ada ayun ke
+    posisi jauh lain di dalam satu shot (itu 'bolak-balik' yang dulu)."""
+    fr = FRAMING[framing]
+    fx, fy, fz = focus
     d = max(b - a, 30)
-    if pattern == "A":  # close-up tokoh -> wide
-        return [
-            {"f": a, "pos": [-1.6, 7.55, 3.4], "look": [-0.9, 7.45, 0.4], "fov": 34},
-            {"f": a + int(d * 0.35), "pos": [-2.2, 7.6, 4.2], "look": [-0.9, 7.4, 0.2], "fov": 36},
-            {"f": b - 20, "pos": [-7.5, 9.0, 9.0], "look": [0, 6.9, -2.5], "fov": 44},
-            {"f": b, "pos": [-8.0, 9.1, 9.4], "look": [0, 6.9, -2.5], "fov": 45},
-        ]
-    if pattern == "B":  # wide -> dorong masuk
-        return [
-            {"f": a, "pos": [-8.5, 8.2, 8.5], "look": [0, 6.9, -4], "fov": 42},
-            {"f": a + int(d * 0.5), "pos": [-6.0, 7.9, 7.0], "look": [0.5, 6.9, -3], "fov": 41},
-            {"f": b, "pos": [-5.5, 7.9, 6.8], "look": [0.5, 6.9, -3], "fov": 40},
-        ]
-    # C: dua tokoh, geser pelan
+
+    def key(f, samping, jarak, fov):
+        return {"f": f,
+                "pos": [round(fx + samping, 2), round(fy + fr["naik"], 2), round(fz + jarak, 2)],
+                "look": [round(fx, 2), round(fy, 2), round(fz, 2)],
+                "fov": fov}
     return [
-        {"f": a, "pos": [-3.2, 7.7, 4.6], "look": [0, 7.2, -0.8], "fov": 38},
-        {"f": a + int(d * 0.5), "pos": [-3.6, 7.7, 5.0], "look": [0, 7.2, -1.2], "fov": 37},
-        {"f": b, "pos": [-2.4, 7.6, 3.6], "look": [0, 7.4, -0.5], "fov": 32},
+        key(a, fr["samping"], fr["jarak"], fr["fov"]),
+        key(a + int(d * 0.5), fr["samping"] * 0.85, fr["jarak"] * 0.97, fr["fov"]),
+        key(b, fr["samping"] + 0.3, fr["jarak"] * 0.93, fr["fov"] - 1),
     ]
 
 
@@ -124,72 +416,161 @@ const MAYOR = [0, DECK, -0.5];
 """
 
 
-def build_story_js(judul, dunia, tokoh, shots, total, phrases_comment, cliffhanger=False):
+def _pemeran_alun(tokoh, i, n, last, cliffhanger):
+    """Layout lama untuk adegan 'alun' (fallback): hero tengah, mayor
+    kanan, tokoh lain di kiri/kanan dalam depth."""
     hero = tokoh[0]
     others = [t for t in tokoh[1:] if t != "mayor"]
     has_mayor = "mayor" in tokoh and hero != "mayor"
+    pos_lain = [[-2.2, -1.7], [0.9, -1.7], [-1.6, -2.8], [1.6, -2.8]]
+    if last and cliffhanger:
+        hero_pm = {"siapa": hero, "pos": [-0.9, 0.4], "expr": "shock", "L": "cheek", "R": "hang"}
+        mayor_pm = {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "nervous", "L": "hang", "R": "hang"}
+        other_pm = [{"siapa": t, "pos": p, "expr": "nervous", "L": "cheek", "R": "hang"}
+                    for t, p in zip(others, pos_lain)]
+    elif last:
+        hero_pm = {"siapa": hero, "pos": [-0.9, 0.4], "expr": "smile", "L": "up", "R": "up", "bob": "singBob(f, 11)"}
+        mayor_pm = {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "smile", "L": "hang", "R": "hang"}
+        other_pm = [{"siapa": t, "pos": p, "expr": "smile", "L": "wave", "R": "hang", "wv": True}
+                    for t, p in zip(others, pos_lain)]
+    elif i == 0:
+        hero_pm = {"siapa": hero, "pos": [-0.9, 0.4],
+                   "expr": "sing" if hero == "penyanyi" else "neutral", "L": "up", "R": "up", "bob": "singBob(f, 11)"}
+        mayor_pm = {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "stern", "L": "hang", "R": "hang"}
+        other_pm = [{"siapa": t, "pos": p, "expr": "neutral", "L": "hang", "R": "hang"}
+                    for t, p in zip(others, pos_lain)]
+    else:
+        hero_pm = {"siapa": hero, "pos": [-0.9, 0.4], "expr": "neutral", "L": "hang", "R": "hang"}
+        mayor_pm = {"siapa": "mayor", "pos": [1.1, -0.7], "expr": "neutral", "L": "hang", "R": "hang"}
+        other_pm = [{"siapa": t, "pos": p, "expr": "neutral", "L": "hang", "R": "hang"}
+                    for t, p in zip(others, pos_lain)]
+    out = [hero_pm]
+    if has_mayor:
+        out.append(mayor_pm)
+    return out + other_pm
+
+
+def _actor_js(pm, hero, seed, walk=None):
+    """Satu pemeran -> baris-baris JS di actorsAt. walk =
+    ('masuk'|'lewat', dari, ke, fa, fb): posisi x dihitung dari f
+    (tokoh berjalan masuk dari luar frame / melintas panggung)."""
+    who = pm["siapa"]
+    name = hero if who == "hero" else who
+    opts = [("seed", seed), ("expr", pm.get("expr", "neutral")),
+            ("L", pm.get("L", "hang")), ("R", pm.get("R", "hang"))]
+    for k in ("headTilt", "tilt", "look", "lift"):
+        if pm.get(k) is not None:
+            opts.append((k, pm[k]))
+    if pm.get("bob"):
+        opts.append(("bob", pm["bob"]))  # ekspresi JS, jangan dikutip
+    if pm.get("wv"):
+        opts.append(("wv", "q(f * 0.4, 1)"))
+    lines = []
+    x, z = pm["pos"]
+    if walk:
+        kind, dari, ke, fa, fb = walk
+        if kind == "masuk":
+            lines.append("      const wx = %s + (%s - %s) * (1 - smooth(ramp(f, %d, %d)));" % (
+                js_num(ke), js_num(dari), js_num(ke), fa, fb))
+        else:  # lewat: melintas sepanjang shot
+            lines.append("      const wx = %s + (%s - %s) * smooth(ramp(f, %d, %d));" % (
+                js_num(dari), js_num(ke), js_num(dari), fa, fb))
+        opts.append(("step", "(f - %d) * 0.08" % fa))
+        pos_js = "[wx, DECK, %s]" % js_num(z)
+    else:
+        pos_js = "[%s, DECK, %s]" % (js_num(x), js_num(z))
+    parts = []
+    for k, v in opts:
+        if k in ("expr", "L", "R"):
+            parts.append("%s: '%s'" % (k, v))
+        else:
+            parts.append("%s: %s" % (k, v))
+    opts_js = "{ %s }" % ", ".join(parts)
+    scale = ", { s: 0.75 }" if name in ("anakSekolah", "child") else ""
+    if name == "mayor":
+        lines.append("      mayor(%s, %s%s);" % (opts_js, pos_js, scale))
+    else:
+        lines.append("      folk('%s', %s, %s%s);" % (name, opts_js, pos_js, scale))
+    return lines
+
+
+def build_story_js(judul, dunia, tokoh, shots, total, phrases_comment, cliffhanger=False):
+    hero = tokoh[0]
     n = len(shots)
     night_start = next((s["a"] for s in shots if s["light"] == "night"), total + 100)
     last_a = shots[-1]["a"]
 
     shots_js = ",\n  ".join(
-        "{ id: '%s', a: %d, b: %d, light: '%s' }" % (s["id"], s["a"], s["b"], s["light"])
+        "{ id: '%s', a: %d, b: %d, light: '%s', scene: '%s', focus: [%s] }" % (
+            s["id"], s["a"], s["b"], s["light"], s["adegan"]["id"],
+            ", ".join(js_num(v) for v in fokus_abs(s["adegan"])))
         for s in shots)
-    # kamera: pola A, B, C bergantian; shot terakhir roll -3
-    patterns = ["A", "B", "C"]
+    # kamera: framing per adegan, tidak pernah sama dengan shot sebelumnya;
+    # shot terakhir roll -3
     cams_lines = []
     for i, s in enumerate(shots):
-        keys = cam_keys(patterns[i % 3], s["a"], s["b"])
+        fr = s["framing"]
+        keys = cam_keys_scene(fokus_abs(s["adegan"]), fr, s["a"], s["b"])
         if i == n - 1:
             keys[-1]["roll"] = -3
         cams_lines.append("  %s: [\n    %s,\n  ]," % (
             s["id"], ",\n    ".join(fmt_key(k) for k in keys)))
     cams_js = "\n".join(cams_lines)
 
-    # tokoh: posisi pentas (rapat, dalam depth, jangan di depan kamera)
-    pos_lain = [[-2.2, -1.7], [0.9, -1.7], [-1.6, -2.8], [1.6, -2.8]]
+    # tokoh: pemeran + aksi per adegan (bukan layout yang sama di semua shot)
     cases = []
     for i, s in enumerate(shots):
-        lines = []
         last = i == n - 1
-        # SERIES: episode biasa berakhir cliffhanger (kaget + tegang), bukan senyum.
-        # Hanya episode terakhir musim yang berakhir resolusi (senyum).
-        if last and cliffhanger:
-            hero_expr, arms, bob = "shock", "L: 'cheek', R: 'hang', ", "bob: 0"
-        elif last:
-            hero_expr, arms, bob = "smile", "L: 'up', R: 'up', ", "bob: singBob(f, 11)"
-        elif i == 0:
-            hero_expr, arms, bob = ("sing" if hero == "penyanyi" else "neutral"), "L: 'up', R: 'up', ", "bob: singBob(f, 11)"
+        adegan = s["adegan"]
+        if adegan["pemeran"] is None:
+            pemeran = _pemeran_alun(tokoh, i, n, last, cliffhanger)
         else:
-            hero_expr, arms, bob = "neutral", "L: 'hang', R: 'hang', ", "bob: 0"
-        scale = ", { s: 0.75 }" if hero in ("anakSekolah", "child") else ""
-        lines.append(
-            "      folk('%s', { seed: 11, expr: '%s', %s%s }, [-0.9, DECK, 0.4]%s);"
-            % (hero, hero_expr, arms, bob, scale))
-        if has_mayor:
-            mexpr = "stern" if i == 0 else ("nervous" if (last and cliffhanger) else ("smile" if last else "neutral"))
-            lines.append(
-                "      mayor({ expr: '%s', L: 'hang', R: 'hang', look: 0.3 }, [1.1, DECK, -0.7]);" % mexpr)
-        for j, t in enumerate(others):
-            p = pos_lain[j % len(pos_lain)]
+            pemeran = [dict(pm) for pm in adegan["pemeran"]]
             if last and cliffhanger:
-                oexpr, oarms = "nervous", "L: 'cheek', R: 'hang'"
+                # SERIES: episode biasa berakhir cliffhanger (kaget + tegang),
+                # bukan senyum. Hanya episode terakhir musim yang resolusi.
+                for pm in pemeran:
+                    who = hero if pm["siapa"] == "hero" else pm["siapa"]
+                    if who == hero:
+                        pm.update({"expr": "shock", "L": "cheek", "R": "hang"})
+                    else:
+                        pm.update({"expr": "nervous"})
+                    pm.pop("tilt", None)
+                    pm.pop("headTilt", None)
+                    pm.pop("bob", None)
             elif last:
-                oexpr, oarms = "smile", "L: 'wave', R: 'hang', wv: q(f * 0.4, 1)"
-            else:
-                oexpr, oarms = "neutral", "L: 'hang', R: 'hang'"
-            oscale = ", { s: 0.75 }" if t in ("anakSekolah", "child") else ""
-            lines.append(
-                "      folk('%s', { seed: %d, expr: '%s', %s }, [%s, DECK, %s]%s);"
-                % (t, 21 + j, oexpr, oarms, js_num(p[0]), js_num(p[1]), oscale))
+                for pm in pemeran:
+                    who = hero if pm["siapa"] == "hero" else pm["siapa"]
+                    if who == hero:
+                        pm.update({"expr": "smile", "L": "up", "R": "up", "bob": "singBob(f, 11)"})
+                    else:
+                        pm.update({"expr": "smile", "L": "hang", "R": "wave", "wv": True})
+                    pm.pop("tilt", None)
+                    pm.pop("headTilt", None)
+        lines = []
+        for j, pm in enumerate(pemeran):
+            who = hero if pm["siapa"] == "hero" else pm["siapa"]
+            seed = 11 if who == hero else (3 if who == "mayor" else 21 + j)
+            walk = None
+            if adegan.get("masuk") and adegan["masuk"]["siapa"] == who:
+                jendela = jendela_frasa(s, adegan["masuk"]["pemicu"])
+                if jendela:
+                    fa, fb = jendela
+                    walk = ("masuk", adegan["masuk"]["dari"], pm["pos"][0], fa, fb)
+                # tanpa pemicu di shot ini: tokoh sudah di posisi akhir
+            elif adegan.get("lewat") and adegan["lewat"]["siapa"] == who:
+                if jendela_frasa(s, adegan["lewat"]["pemicu"]):
+                    walk = ("lewat", adegan["lewat"]["dari"], adegan["lewat"]["ke"], s["a"], s["b"])
+            lines.extend(_actor_js(pm, hero, seed, walk))
         cases.append("    case '%s': {\n%s\n      break;\n    }" % (s["id"], "\n".join(lines)))
 
-    # efek: not musik dari tokoh utama di awal tiap shot + daun di siang
+    # efek: not musik di titik fokus tiap shot + daun di siang
     fx_lines = []
     for s in shots:
+        fx = fokus_abs(s["adegan"])
         fx_lines.append(
-            "  if (S.id === '%s') push(note(f, %d, -0.9, DECK + 2.3, 0.7, 110, '#2a4a7a', T));"
-            % (s["id"], s["a"] + 5))
+            "  if (S.id === '%s') push(note(f, %d, %s, DECK + 2.3, 0.7, 110, '#2a4a7a', T));"
+            % (s["id"], s["a"] + 5, js_num(fx[0])))
         if s["light"] == "day":
             fx_lines.append(
                 "  if (S.id === '%s') for (let i = 0; i < 3; i++) { const t = ((f - %d) * 0.012 + i / 3) %% 1;"
@@ -235,7 +616,7 @@ export const camAt = (f) => {
 // ---------- lens ----------
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const focus = S.id === 'hook' ? [-0.9, 7.45, 0.4] : [0, 7.0, -2];
+  const focus = S.focus || [0, 7.0, -2]; // fokus adegan (bukan titik tetap)
   return { focus: dist(C.pos, focus), cinf: 10 };
 };
 
@@ -245,7 +626,7 @@ export const worldAt = (f) => {
   const night = S.light === 'night';
   let doors = 0;
   if (f >= __NIGHT_START__) doors = smooth(ramp(f, __NIGHT_START__, __NIGHT_START__ + 60));
-  return { night, doors, sign: 0, tear: 0, helmet: null };
+  return { night, doors, sign: 0, tear: 0, helmet: null, scene: S.scene };
 };
 
 // ---------- actors (2D cards) ----------
@@ -430,9 +811,52 @@ print(f"dur={{DUR:.3f}}s frames={{int(DUR*30)}}")
 def build_plan_md(judul, dunia, tokoh, shots, total, duration, series_info=None):
     rows = []
     for i, s in enumerate(shots):
-        pat = ["A (close-up -> wide)", "B (wide -> dorong masuk)", "C (dua tokoh, geser)"][i % 3]
-        rows.append("| %s | %d-%d | %.1f-%.1f dtk | %s | %s | %s |" % (
-            s["id"], s["a"], s["b"], s["a"] / 30, s["b"] / 30, s["text"], s["light"], pat))
+        ad = s["adegan"]
+        props = ", ".join(ad["props"]) or "-"
+        if ad["pemeran"] is None:
+            pemeran = "layout tokoh (alun-alun)"
+        else:
+            pms = [dict(pm) for pm in ad["pemeran"]]
+            if i == len(shots) - 1 and series_info:
+                # Samakan dengan override shot akhir di build_story_js
+                # (cliffhanger: hero shock, lain nervous; resolusi: senyum).
+                # Dulu PLAN.md menampilkan pemeran mentah (pedagang "neutral"
+                # di shot akhir) padahal render-nya sudah shock.
+                hero = tokoh[0]
+                for pm in pms:
+                    who = hero if pm["siapa"] == "hero" else pm["siapa"]
+                    if not series_info.get("terakhir"):
+                        if who == hero:
+                            pm.update({"expr": "shock", "L": "cheek", "R": "hang"})
+                        else:
+                            pm.update({"expr": "nervous"})
+                    else:
+                        if who == hero:
+                            pm.update({"expr": "smile", "L": "up", "R": "up"})
+                        else:
+                            pm.update({"expr": "smile", "L": "hang", "R": "wave"})
+                    pm.pop("tilt", None)
+                    pm.pop("headTilt", None)
+                    pm.pop("bob", None)
+            pemeran = "; ".join(
+                "%s: %s (%s/%s%s%s)" % (
+                    pm["siapa"], pm.get("expr", "neutral"), pm.get("L", "hang"), pm.get("R", "hang"),
+                    ", kepala menunduk" if pm.get("headTilt") else "",
+                    ", badan miring" if pm.get("tilt") else "")
+                for pm in pms)
+        framing = s.get("framing", "-")
+        rows.append("| %s | %d-%d | %.1f-%.1f dtk | %s | %s | %s | %s | %s | %s |" % (
+            s["id"], s["a"], s["b"], s["a"] / 30, s["b"] / 30, s["text"],
+            "%s (%s)" % (ad["label"], ad["id"]), props, pemeran, framing, s["light"]))
+    dipakai = []
+    for s in shots:
+        if s["adegan"]["id"] not in [d["id"] for d in dipakai]:
+            dipakai.append(s["adegan"])
+    legenda = "\n".join(
+        "- **%s** (`%s`): props %s; fokus %s; framing %s" % (
+            d["label"], d["id"], ", ".join(d["props"]) or "-",
+            d["fokus"], ", ".join(d["framing"]))
+        for d in dipakai)
     series_lines = ""
     if series_info:
         cliff = series_info.get("cliffhanger_text") or "-"
@@ -450,15 +874,22 @@ def build_plan_md(judul, dunia, tokoh, shots, total, duration, series_info=None)
   (timing.py v2 Bahasa Indonesia). Kalau ada shot yang terasa salah,
   ubah di sini dulu, lalu sesuaikan `web/story.js` + `audio.py`.
 
-| Shot | Frame | Waktu | Frasa | Cahaya | Kamera |
-|---|---|---|---|---|---|
+## Adegan yang dipakai (%d tipe)
+%s
+
+| Shot | Frame | Waktu | Frasa | Adegan | Props | Tokoh + aksi | Kamera | Cahaya |
+|---|---|---|---|---|---|---|---|---|
 %s
 
 ## Aturan pentas (dari skill — jangan dilanggar)
 - Panggung di (0, DECK, -0.5); kamera selatan (z +), melihat utara (z -).
 - Frame cuma ~2 m lebar di jarak 5 m — tokoh rapat dalam depth (z -3..+1).
 - Rumah/kios/pohon tidak boleh di antara kamera dan panggung.
-""" % (judul, duration, total, dunia, ", ".join(tokoh), series_lines, "\n".join(rows))
+- Satu adegan berbeda per shot: kamera menyorot titik fokus adegan itu;
+  dua shot berurutan tidak boleh memakai framing yang sama.
+- Malam hanya di shot terakhir, tidak pernah di tengah cerita siang.
+""" % (judul, duration, total, dunia, ", ".join(tokoh), series_lines,
+       len(dipakai), legenda, "\n".join(rows))
 
 
 def main():
@@ -500,7 +931,7 @@ def main():
     phrases = data["phrases"]
     total = data["frames30"]
     duration = data["duration"]
-    shots = assign_lights(merge_shots(phrases))
+    shots = tetapkan_framing(klasifikasi_adegan(assign_lights(merge_shots(phrases))))
     comment = " | ".join("%.2f-%.2f \"%s\"" % (p["s"], p["e"], p["text"]) for p in phrases)
     cliffhanger = bool(series_info and not series_info["terakhir"])
     story = build_story_js(a.judul, a.dunia, tokoh, shots, total, comment, cliffhanger=cliffhanger)
@@ -525,13 +956,14 @@ def main():
     with open(os.path.join(a.project, "work", "PLAN.md"), "w", encoding="utf-8") as fh:
         fh.write(build_plan_md(a.judul, a.dunia, tokoh, shots, total, duration, series_info))
     with open(os.path.join(a.project, "work", "shots.json"), "w", encoding="utf-8") as fh:
-        json.dump([{"id": s["id"], "a": s["a"], "b": s["b"], "light": s["light"]} for s in shots], fh, indent=1)
+        json.dump([{"id": s["id"], "a": s["a"], "b": s["b"], "light": s["light"],
+                    "scene": s["adegan"]["id"], "framing": s["framing"]} for s in shots], fh, indent=1)
     if series_info:
         with open(os.path.join(a.project, "work", "series.json"), "w", encoding="utf-8") as fh:
             json.dump(series_info, fh, indent=1, ensure_ascii=False)
     print(f"ok: {len(shots)} shot, {total} frame, {duration:.2f} dtk")
     for s in shots:
-        print(f"  {s['id']:6s} {s['a']:5d}-{s['b']:5d} {s['light']:6s} {s['text'][:60]}")
+        print(f"  {s['id']:6s} {s['a']:5d}-{s['b']:5d} {s['light']:6s} {s['adegan']['id']:13s} {s['framing']:7s} {s['text'][:50]}")
 
 
 if __name__ == "__main__":
