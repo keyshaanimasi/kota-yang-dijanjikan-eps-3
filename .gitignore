@@ -1,0 +1,9 @@
+# Jangan commit hasil render — berat dan dibuat ulang tiap run
+kota-yang-dijanjikan-eps-3/frames/
+kota-yang-dijanjikan-eps-3/out/
+kota-yang-dijanjikan-eps-3/node_modules/
+kota-yang-dijanjikan-eps-3/mix_raw.wav
+kota-yang-dijanjikan-eps-3/mix.wav
+kota-yang-dijanjikan-eps-3/stills/
+*.mp4
+.DS_Store

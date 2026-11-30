@@ -1,0 +1,187 @@
+# Render Cartoon Short — paralel di GitHub Actions (gratis)
+# VERSI DIPERBAIKI Keysha 30 Nov 2026 untuk "Kota yang Melarang Bernyanyi"
+# Perbaikan dari workflow asli (render_7_ennl.yml):
+#   FIX 1: tambah package.json + package-lock.json (playwright 1.65.0)
+#          di folder town-banned-singing/ — tanpa ini `npm ci` gagal.
+#   FIX 2: job combine sekarang menjalankan mix.py dulu untuk membuat
+#          mix_raw.wav — tanpa ini finish.sh gagal (file tidak ada di zip).
+#          mix_raw.wav TIDAK di-commit, dibuat otomatis di combine.
+#   FIX 3: default input diubah ke proyek ini (1391 frame).
+#
+# Cara pakai: Actions tab -> "Render Cartoon Short" -> Run workflow
+#   project:      town-banned-singing
+#   total_frames: 1391 (dari work/phrases.json -> frames30)
+#   title:        Kota-yang-Melarang-Bernyanyi
+#
+# Cara kerja (dipilih Keysha 30 Nov 2026: 10 shard, bukan 6):
+#   - 10 job render jalan PARALEL, masing-masing 140 frame (shard terakhir 131).
+#     Tiap job: Ubuntu 4 vCPU / 16 GB (repo PUBLIC), install Node 22 + Playwright
+#     Chromium + ffmpeg, lalu: node render.mjs frames "START-END"
+#     Perkiraan: 140 x 9,4 detik (kecepatan terukur di Colab) = ~22 menit
+#     + setup ~3 menit = ~25-27 menit total. 6 shard butuh 40-43 menit
+#     di kecepatan yang sama, jadi 10 shard yang aman di bawah 30 menit.
+#   - Tiap job upload frame-nya sebagai artifact (retention 1 hari).
+#   - Job combine: download semua artifact, cek jumlah frame lengkap,
+#     jalankan mix.py (voice+music+sfx -> mix_raw.wav),
+#     lalu bash finish.sh "Title" -> out/<Title>.mp4 + out/qa_sheet.jpg
+#     lalu upload MP4 sebagai artifact (retention 7 hari).
+#
+# Biaya (akun GitHub Free, repo PRIVATE):
+#   10 job x ~27 menit = ~195 menit + combine = ~200 menit per video.
+#   Jatah gratis 2.000 menit/bulan = sekitar 10 video/bulan.
+#   Repo PUBLIC: unlimited menit Linux + runner 4 vCPU (Private cuma 2 vCPU,
+#   jadi lebih lambat) — PAKAI PUBLIC.
+#   Artifact shard dihapus otomatis setelah 1 hari supaya tidak makan jatah 500 MB.
+#
+# Catatan penting:
+#   - JANGAN commit frames/ dan out/*.mp4 ke git (sudah ada di .gitignore).
+#     Yang di-commit: web/, render.mjs, finish.sh, audio.py, mix.py, timing.py,
+#     voice.mp3, script.txt, music.wav, sfx.wav, work/phrases.json,
+#     package.json, package-lock.json.
+#   - Render di sini pakai SwiftShader (CPU), sama seperti di mesin Beibei,
+#     jadi kecepatan per frame sama (~7 detik). Yang dipercepat adalah
+#     WALL TIME karena 6 mesin jalan bareng, bukan kecepatan per frame.
+#   - Timeout tiap job render: 120 menit. Kalau satu shard gagal, re-run
+#     hanya job itu (Re-run failed jobs), tidak perlu dari nol.
+
+name: Render Cartoon Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Folder project'
+        required: true
+        default: 'town-banned-singing'
+        type: string
+      total_frames:
+        description: 'Total frame (lihat work/phrases.json -> frames30)'
+        required: true
+        default: '1391'
+        type: string
+      title:
+        description: 'Judul untuk nama file MP4'
+        required: true
+        default: 'Kota-yang-Melarang-Bernyanyi'
+        type: string
+
+jobs:
+  render:
+    name: Render shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ${{ inputs.project }}/package-lock.json
+
+      - name: Install ffmpeg + Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
+          python3 -c "import numpy, PIL; print('numpy+PIL ok')"
+
+      - name: Install Playwright + Chromium
+        working-directory: ${{ inputs.project }}
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Hitung range shard
+        id: range
+        run: |
+          python3 -c "
+          import math
+          total = int('${{ inputs.total_frames }}')
+          shards = 10
+          shard = int('${{ matrix.shard }}')
+          per = math.ceil(total / shards)
+          start = shard * per
+          end = min(start + per - 1, total - 1)
+          print(f'shard {shard}: {start}-{end} ({end - start + 1} frames)')
+          open('$GITHUB_OUTPUT', 'a').write(f'range={start}-{end}\n')
+          open('$GITHUB_OUTPUT', 'a').write(f'count={end - start + 1}\n')
+          "
+
+      - name: Render shard ${{ matrix.shard }} (${{ steps.range.outputs.range }})
+        working-directory: ${{ inputs.project }}
+        run: |
+          mkdir -p frames
+          node render.mjs frames "${{ steps.range.outputs.range }}"
+          echo "--- hasil ---"
+          ls frames/ | wc -l
+          ls frames/ | head -n 3
+          ls frames/ | tail -n 3
+
+      - name: Upload frames shard ${{ matrix.shard }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-shard-${{ matrix.shard }}
+          path: ${{ inputs.project }}/frames/f*.jpg
+          retention-days: 1
+          if-no-files-found: error
+
+  combine:
+    name: Gabung jadi MP4
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install ffmpeg + Python deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy python3-pil
+          python3 -c "import numpy; print('numpy ok')"
+
+      - name: Download semua shard
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-shard-*
+          path: ${{ inputs.project }}/frames
+          merge-multiple: true
+
+      - name: Cek frame lengkap
+        working-directory: ${{ inputs.project }}
+        run: |
+          echo "total frame di disk: $(ls frames/ | wc -l) / ${{ inputs.total_frames }} diharapkan"
+          ls frames/ | sort | head -n 3
+          ls frames/ | sort | tail -n 3
+          # gagalkan job kalau ada frame hilang
+          test "$(ls frames/ | wc -l)" -eq "${{ inputs.total_frames }}"
+
+      - name: Buat mix audio (FIX 2 — mix_raw.wav tidak ada di repo)
+        working-directory: ${{ inputs.project }}
+        run: |
+          python3 mix.py voice.mp3 music.wav sfx.wav
+          ls -lh mix_raw.wav
+
+      - name: Encode MP4 + QA
+        working-directory: ${{ inputs.project }}
+        run: |
+          chmod +x finish.sh
+          mkdir -p out
+          bash finish.sh "${{ inputs.title }}"
+          ls -lh out/
+
+      - name: Upload video jadi
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-final
+          path: |
+            ${{ inputs.project }}/out/*.mp4
+            ${{ inputs.project }}/out/qa_sheet.jpg
+          retention-days: 7
+          if-no-files-found: error
