@@ -2,7 +2,7 @@
  {
   "id": "hook",
   "a": 0,
-  "b": 30,
+  "b": 37,
   "light": "day",
   "scene": "pasar_pagi",
   "framing": "lebar"
@@ -10,7 +10,7 @@
  {
   "id": "s2",
   "a": 38,
-  "b": 203,
+  "b": 217,
   "light": "day",
   "scene": "papan_harga",
   "framing": "jauh"
@@ -18,7 +18,7 @@
  {
   "id": "s3",
   "a": 218,
-  "b": 268,
+  "b": 282,
   "light": "day",
   "scene": "gaji",
   "framing": "lebar"
@@ -26,7 +26,7 @@
  {
   "id": "s4",
   "a": 283,
-  "b": 335,
+  "b": 344,
   "light": "day",
   "scene": "tawar",
   "framing": "jauh"
@@ -34,7 +34,7 @@
  {
   "id": "s5",
   "a": 345,
-  "b": 396,
+  "b": 408,
   "light": "day",
   "scene": "tawar",
   "framing": "lebar"
@@ -42,7 +42,7 @@
  {
   "id": "s6",
   "a": 409,
-  "b": 450,
+  "b": 461,
   "light": "day",
   "scene": "senyum",
   "framing": "dekat"
@@ -50,7 +50,7 @@
  {
   "id": "s7",
   "a": 462,
-  "b": 532,
+  "b": 548,
   "light": "day",
   "scene": "alasan",
   "framing": "tengah"
@@ -58,7 +58,7 @@
  {
   "id": "s8",
   "a": 549,
-  "b": 605,
+  "b": 617,
   "light": "day",
   "scene": "alasan",
   "framing": "lebar"
@@ -66,7 +66,7 @@
  {
   "id": "s9",
   "a": 618,
-  "b": 739,
+  "b": 748,
   "light": "day",
   "scene": "lewat",
   "framing": "tengah"
@@ -74,7 +74,7 @@
  {
   "id": "s10",
   "a": 749,
-  "b": 824,
+  "b": 838,
   "light": "day",
   "scene": "hitung_uang",
   "framing": "dekat"
@@ -82,7 +82,7 @@
  {
   "id": "s11",
   "a": 839,
-  "b": 909,
+  "b": 921,
   "light": "day",
   "scene": "janji",
   "framing": "lebar"
@@ -90,7 +90,7 @@
  {
   "id": "s12",
   "a": 922,
-  "b": 974,
+  "b": 987,
   "light": "day",
   "scene": "janji",
   "framing": "jauh"
@@ -98,7 +98,7 @@
  {
   "id": "s13",
   "a": 988,
-  "b": 1100,
+  "b": 1109,
   "light": "golden",
   "scene": "buku",
   "framing": "dekat"
@@ -106,7 +106,7 @@
  {
   "id": "s14",
   "a": 1110,
-  "b": 1189,
+  "b": 1195,
   "light": "golden",
   "scene": "walikota",
   "framing": "jauh"
@@ -114,7 +114,7 @@
  {
   "id": "s15",
   "a": 1196,
-  "b": 1313,
+  "b": 1325,
   "light": "golden",
   "scene": "walikota",
   "framing": "lebar"
@@ -122,7 +122,7 @@
  {
   "id": "s16",
   "a": 1326,
-  "b": 1374,
+  "b": 1384,
   "light": "golden",
   "scene": "pot",
   "framing": "tengah"
@@ -130,7 +130,7 @@
  {
   "id": "s17",
   "a": 1385,
-  "b": 1427,
+  "b": 1436,
   "light": "golden",
   "scene": "pot_hilang",
   "framing": "lebar"
@@ -138,7 +138,7 @@
  {
   "id": "s18",
   "a": 1437,
-  "b": 1521,
+  "b": 1532,
   "light": "golden",
   "scene": "pengumuman",
   "framing": "tengah"
@@ -146,7 +146,7 @@
  {
   "id": "s19",
   "a": 1533,
-  "b": 1684,
+  "b": 1698,
   "light": "golden",
   "scene": "pengumuman",
   "framing": "dekat"
@@ -154,7 +154,7 @@
  {
   "id": "akhir",
   "a": 1699,
-  "b": 1744,
+  "b": 1750,
   "light": "night",
   "scene": "pengumuman",
   "framing": "lebar"

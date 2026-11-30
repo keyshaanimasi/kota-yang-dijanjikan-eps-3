@@ -141,7 +141,7 @@ place(sfx, whoosh(0.5), F(1385), 0.4)           # awal shot s17
 place(sfx, whoosh(0.5), F(1437), 0.4)           # awal shot s18
 place(sfx, whoosh(0.5), F(1533), 0.4)           # awal shot s19
 place(sfx, whoosh(0.5), F(1699), 0.4)           # awal shot akhir
-place(sfx, ting(), F(120), 0.55)               # tengah shot ke-2
+place(sfx, ting(), F(127), 0.55)               # tengah shot ke-2
 place(sfx, choir_note(2.0), F(1699), 0.8)      # malam: paduan suara
 place(sfx, creak(0.8, 90), F(1729), 0.9)       # pintu terbuka
 place(sfx, sting(), MUSIC_END, 0.85)          # sting shot terakhir

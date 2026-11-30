@@ -22,9 +22,14 @@ Aturan:
   framing kamera yang sama.
 - Cahaya: siang -> golden -> malam HANYA di shot terakhir (malam tidak
   pernah di tengah cerita siang).
-- Kamera: framing per adegan (dekat/tengah/lebar/samping) relatif ke titik
-  fokus adegan; di dalam satu shot kamera hanya dorong masuk pelan (~7%),
-  TIDAK ayun bolak-balik antar posisi jauh seperti pola A/B/C dulu.
+- Shot menutup SEMUA frame tanpa celah: tiap shot b = (a shot berikut - 1),
+  shot terakhir b = TOTAL-1, shot pertama a = 0. Jeda antar frasa milik
+  shot yang berjalan. Fallback shotAt() memakai shot terdekat sebelumnya,
+  TIDAK PERNAH shot terakhir (dulu celah 214 frame di Eps 3 membuat adegan
+  akhir malam berkedip 19x di tengah video).
+- Framing 'dekat' memandang pemeran utama (bukan fokus adegan) dan tanpa
+  geser samping selama shot, supaya subjek utuh di frame (dulu s6 Eps 3:
+  wajah pedagang setengah keluar frame di detik 14).
 - Tokoh pertama = tokoh utama di tengah panggung (-0.9, DECK, 0.4);
   tokoh lain di kiri/kanan dalam depth. 'mayor' selalu di kanan (1.1, -0.7).
 - Musik: march Am-F-G-E sampai shot terakhir, lalu pad lembut.
@@ -249,6 +254,18 @@ def fokus_abs(adegan):
     return [fx, DECK_Y + fy, fz]
 
 
+def _look_abs(s):
+    """Titik pandang kamera untuk satu shot (koordinat absolut).
+    Framing 'dekat' memandang pemeran utama (pemeran pertama adegan):
+    posisi pemeran [x, z] di panggung -> [x, DECK + 1.35 (kepala), z].
+    Framing lain memandang fokus adegan."""
+    if s["framing"] == "dekat":
+        pm = (s["adegan"]["pemeran"] or [None])[0]
+        if pm is not None:
+            return [pm["pos"][0], DECK_Y + 1.35, pm["pos"][1]]
+    return fokus_abs(s["adegan"])
+
+
 def klasifikasi_adegan(shots):
     """Tiap shot -> adegan dari teksnya. Shot tanpa kata kunci MEWARISI
     adegan shot sebelumnya (kelanjutan kalimat), bukan kembali ke alun."""
@@ -318,8 +335,19 @@ def jendela_frasa(shot, pemicu):
     return fa, fb
 
 
-def merge_shots(phrases):
-    """Frasa -> shot: [{phrases, a (frame), b (frame), text}]."""
+def merge_shots(phrases, total):
+    """Frasa -> shot: [{phrases, a (frame), b (frame), text}].
+
+    TUTUP CELAH (perbaikan 30 Nov 2026 — bug celah antar-shot): jeda
+    antar frasa dari timing.py meninggalkan frame yang tidak masuk shot
+    mana pun (Eps 3: 19 celah, 214 frame, ~12% video); shotAt() lalu
+    fallback ke shot TERAKHIR (adegan akhir: malam), sehingga adegan
+    akhir berkedip di tengah video. Tiap shot diperpanjang sampai frame
+    sebelum shot berikutnya; shot terakhir sampai frame terakhir video
+    (TOTAL-1); shot pertama mulai frame 0. Jeda antar frasa jadi milik
+    shot yang sedang berjalan — adegannya tidak berubah di jeda, yang
+    memang benar: narasi berhenti sebentar, gambarnya tetap.
+    """
     shots = []
     for ph in phrases:
         a, b = int(round(ph["s"] * FPS)), int(round(ph["e"] * FPS))
@@ -333,6 +361,8 @@ def merge_shots(phrases):
     for i, s in enumerate(shots):
         s["text"] = " ".join(p["text"] for p in s["phrases"])
         s["id"] = "hook" if i == 0 else ("akhir" if i == len(shots) - 1 else f"s{i + 1}")
+        s["b"] = (shots[i + 1]["a"] - 1) if i + 1 < len(shots) else total - 1
+    shots[0]["a"] = 0
     return shots
 
 
@@ -353,23 +383,35 @@ def assign_lights(shots):
 
 
 
-def cam_keys_scene(focus, framing, a, b):
+def cam_keys_scene(focus, framing, a, b, look=None, drift=True):
     """Kunci kamera per adegan: kamera menghadap titik fokus adegan dan
     hanya dorong masuk pelan (jarak -7%) selama shot. Tidak ada ayun ke
-    posisi jauh lain di dalam satu shot (itu 'bolak-balik' yang dulu)."""
+    posisi jauh lain di dalam satu shot (itu 'bolak-balik' yang dulu).
+
+    look: titik yang dipandang kamera — default = fokus adegan. Untuk
+    framing 'dekat', look = posisi pemeran utama (bukan fokus adegan):
+    dulu kamera memandang fokus sementara pemeran utama 0,6 m di samping
+    fokus, jadi wajahnya sudah di tepi frame sejak awal shot.
+    drift=False untuk 'dekat': geser samping dimatikan — dulu kunci akhir
+    menggeser samping +0,3 sehingga subjek terdorong keluar frame selama
+    shot (Eps 3 s6: wajah pedagang setengah keluar frame di detik 14).
+    Dorong masuk pelan (jarak -7%) saja sudah cukup untuk close-up.
+    """
     fr = FRAMING[framing]
     fx, fy, fz = focus
+    lx, ly, lz = look if look is not None else focus
     d = max(b - a, 30)
 
     def key(f, samping, jarak, fov):
         return {"f": f,
                 "pos": [round(fx + samping, 2), round(fy + fr["naik"], 2), round(fz + jarak, 2)],
-                "look": [round(fx, 2), round(fy, 2), round(fz, 2)],
+                "look": [round(lx, 2), round(ly, 2), round(lz, 2)],
                 "fov": fov}
+    last_samping = fr["samping"] + 0.3 if drift else fr["samping"]
     return [
         key(a, fr["samping"], fr["jarak"], fr["fov"]),
         key(a + int(d * 0.5), fr["samping"] * 0.85, fr["jarak"] * 0.97, fr["fov"]),
-        key(b, fr["samping"] + 0.3, fr["jarak"] * 0.93, fr["fov"] - 1),
+        key(b, last_samping, fr["jarak"] * 0.93, fr["fov"] - 1),
     ]
 
 
@@ -501,16 +543,20 @@ def build_story_js(judul, dunia, tokoh, shots, total, phrases_comment, cliffhang
     last_a = shots[-1]["a"]
 
     shots_js = ",\n  ".join(
-        "{ id: '%s', a: %d, b: %d, light: '%s', scene: '%s', focus: [%s] }" % (
+        "{ id: '%s', a: %d, b: %d, light: '%s', scene: '%s', focus: [%s], look: [%s] }" % (
             s["id"], s["a"], s["b"], s["light"], s["adegan"]["id"],
-            ", ".join(js_num(v) for v in fokus_abs(s["adegan"])))
+            ", ".join(js_num(v) for v in fokus_abs(s["adegan"])),
+            ", ".join(js_num(v) for v in _look_abs(s)))
         for s in shots)
     # kamera: framing per adegan, tidak pernah sama dengan shot sebelumnya;
-    # shot terakhir roll -3
+    # shot terakhir roll -3. Framing 'dekat' memandang pemeran utama dan
+    # tanpa geser samping (lihat cam_keys_scene) supaya subjek utuh di
+    # frame selama seluruh shot.
     cams_lines = []
     for i, s in enumerate(shots):
         fr = s["framing"]
-        keys = cam_keys_scene(fokus_abs(s["adegan"]), fr, s["a"], s["b"])
+        keys = cam_keys_scene(fokus_abs(s["adegan"]), fr, s["a"], s["b"],
+                              look=_look_abs(s), drift=(fr != "dekat"))
         if i == n - 1:
             keys[-1]["roll"] = -3
         cams_lines.append("  %s: [\n    %s,\n  ]," % (
@@ -587,7 +633,16 @@ export const FPS = 30, TOTAL = __TOTAL__, DECK = 6;
 export const SHOTS = [
   __SHOTS_JSON__,
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotAt = (f) => {
+  for (const s of SHOTS) if (f >= s.a && f <= s.b) return s;
+  // Pengaman — tidak boleh terjadi kalau shot menutup semua frame:
+  // frame di luar rentang memakai shot TERDEKAT SEBELUMNYA, bukan shot
+  // terakhir. Dulu fallback ke shot terakhir membuat adegan akhir
+  // (malam) berkedip di celah antar-shot (Eps 3 v2: 19x).
+  let prev = SHOTS[0];
+  for (const s of SHOTS) { if (s.a <= f) prev = s; else break; }
+  return prev;
+};
 __HELPERS__
 __LIGHTS__
 
@@ -616,7 +671,7 @@ export const camAt = (f) => {
 // ---------- lens ----------
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const focus = S.focus || [0, 7.0, -2]; // fokus adegan (bukan titik tetap)
+  const focus = S.look || S.focus || [0, 7.0, -2]; // titik pandang kamera (bukan fokus adegan)
   return { focus: dist(C.pos, focus), cinf: 10 };
 };
 
@@ -931,7 +986,7 @@ def main():
     phrases = data["phrases"]
     total = data["frames30"]
     duration = data["duration"]
-    shots = tetapkan_framing(klasifikasi_adegan(assign_lights(merge_shots(phrases))))
+    shots = tetapkan_framing(klasifikasi_adegan(assign_lights(merge_shots(phrases, total))))
     comment = " | ".join("%.2f-%.2f \"%s\"" % (p["s"], p["e"], p["text"]) for p in phrases)
     cliffhanger = bool(series_info and not series_info["terakhir"])
     story = build_story_js(a.judul, a.dunia, tokoh, shots, total, comment, cliffhanger=cliffhanger)

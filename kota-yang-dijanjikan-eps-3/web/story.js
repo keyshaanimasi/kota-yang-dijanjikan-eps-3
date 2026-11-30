@@ -5,28 +5,37 @@
 // render stills, cek sheet — jangan langsung render penuh.
 export const FPS = 30, TOTAL = 1751, DECK = 6;
 export const SHOTS = [
-  { id: 'hook', a: 0, b: 30, light: 'day', scene: 'pasar_pagi', focus: [-0.50, 7.30, -0.80] },
-  { id: 's2', a: 38, b: 203, light: 'day', scene: 'papan_harga', focus: [-0.70, 7.40, -1] },
-  { id: 's3', a: 218, b: 268, light: 'day', scene: 'gaji', focus: [-0.50, 7.20, 0.50] },
-  { id: 's4', a: 283, b: 335, light: 'day', scene: 'tawar', focus: [-0.30, 7.30, -0.60] },
-  { id: 's5', a: 345, b: 396, light: 'day', scene: 'tawar', focus: [-0.30, 7.30, -0.60] },
-  { id: 's6', a: 409, b: 450, light: 'day', scene: 'senyum', focus: [-0.30, 7.40, 0] },
-  { id: 's7', a: 462, b: 532, light: 'day', scene: 'alasan', focus: [-0.70, 7.40, -1] },
-  { id: 's8', a: 549, b: 605, light: 'day', scene: 'alasan', focus: [-0.70, 7.40, -1] },
-  { id: 's9', a: 618, b: 739, light: 'day', scene: 'lewat', focus: [-0.70, 7.30, 0] },
-  { id: 's10', a: 749, b: 824, light: 'day', scene: 'hitung_uang', focus: [-0.50, 7.30, 0.50] },
-  { id: 's11', a: 839, b: 909, light: 'day', scene: 'janji', focus: [0.20, 7.30, -0.20] },
-  { id: 's12', a: 922, b: 974, light: 'day', scene: 'janji', focus: [0.20, 7.30, -0.20] },
-  { id: 's13', a: 988, b: 1100, light: 'golden', scene: 'buku', focus: [-0.50, 7.25, 0.40] },
-  { id: 's14', a: 1110, b: 1189, light: 'golden', scene: 'walikota', focus: [0.30, 7.30, -0.20] },
-  { id: 's15', a: 1196, b: 1313, light: 'golden', scene: 'walikota', focus: [0.30, 7.30, -0.20] },
-  { id: 's16', a: 1326, b: 1374, light: 'golden', scene: 'pot', focus: [0.20, 6.55, 0.70] },
-  { id: 's17', a: 1385, b: 1427, light: 'golden', scene: 'pot_hilang', focus: [0.20, 6.55, 0.70] },
-  { id: 's18', a: 1437, b: 1521, light: 'golden', scene: 'pengumuman', focus: [0.90, 7.35, -0.90] },
-  { id: 's19', a: 1533, b: 1684, light: 'golden', scene: 'pengumuman', focus: [0.90, 7.35, -0.90] },
-  { id: 'akhir', a: 1699, b: 1744, light: 'night', scene: 'pengumuman', focus: [0.90, 7.35, -0.90] },
+  { id: 'hook', a: 0, b: 37, light: 'day', scene: 'pasar_pagi', focus: [-0.50, 7.30, -0.80], look: [-0.50, 7.30, -0.80] },
+  { id: 's2', a: 38, b: 217, light: 'day', scene: 'papan_harga', focus: [-0.70, 7.40, -1], look: [-0.70, 7.40, -1] },
+  { id: 's3', a: 218, b: 282, light: 'day', scene: 'gaji', focus: [-0.50, 7.20, 0.50], look: [-0.50, 7.20, 0.50] },
+  { id: 's4', a: 283, b: 344, light: 'day', scene: 'tawar', focus: [-0.30, 7.30, -0.60], look: [-0.30, 7.30, -0.60] },
+  { id: 's5', a: 345, b: 408, light: 'day', scene: 'tawar', focus: [-0.30, 7.30, -0.60], look: [-0.30, 7.30, -0.60] },
+  { id: 's6', a: 409, b: 461, light: 'day', scene: 'senyum', focus: [-0.30, 7.40, 0], look: [-0.90, 7.35, 0.40] },
+  { id: 's7', a: 462, b: 548, light: 'day', scene: 'alasan', focus: [-0.70, 7.40, -1], look: [-0.70, 7.40, -1] },
+  { id: 's8', a: 549, b: 617, light: 'day', scene: 'alasan', focus: [-0.70, 7.40, -1], look: [-0.70, 7.40, -1] },
+  { id: 's9', a: 618, b: 748, light: 'day', scene: 'lewat', focus: [-0.70, 7.30, 0], look: [-0.70, 7.30, 0] },
+  { id: 's10', a: 749, b: 838, light: 'day', scene: 'hitung_uang', focus: [-0.50, 7.30, 0.50], look: [-0.90, 7.35, 0.40] },
+  { id: 's11', a: 839, b: 921, light: 'day', scene: 'janji', focus: [0.20, 7.30, -0.20], look: [0.20, 7.30, -0.20] },
+  { id: 's12', a: 922, b: 987, light: 'day', scene: 'janji', focus: [0.20, 7.30, -0.20], look: [0.20, 7.30, -0.20] },
+  { id: 's13', a: 988, b: 1109, light: 'golden', scene: 'buku', focus: [-0.50, 7.25, 0.40], look: [-0.90, 7.35, 0.40] },
+  { id: 's14', a: 1110, b: 1195, light: 'golden', scene: 'walikota', focus: [0.30, 7.30, -0.20], look: [0.30, 7.30, -0.20] },
+  { id: 's15', a: 1196, b: 1325, light: 'golden', scene: 'walikota', focus: [0.30, 7.30, -0.20], look: [0.30, 7.30, -0.20] },
+  { id: 's16', a: 1326, b: 1384, light: 'golden', scene: 'pot', focus: [0.20, 6.55, 0.70], look: [0.20, 6.55, 0.70] },
+  { id: 's17', a: 1385, b: 1436, light: 'golden', scene: 'pot_hilang', focus: [0.20, 6.55, 0.70], look: [0.20, 6.55, 0.70] },
+  { id: 's18', a: 1437, b: 1532, light: 'golden', scene: 'pengumuman', focus: [0.90, 7.35, -0.90], look: [0.90, 7.35, -0.90] },
+  { id: 's19', a: 1533, b: 1698, light: 'golden', scene: 'pengumuman', focus: [0.90, 7.35, -0.90], look: [0.30, 7.35, 0.20] },
+  { id: 'akhir', a: 1699, b: 1750, light: 'night', scene: 'pengumuman', focus: [0.90, 7.35, -0.90], look: [0.90, 7.35, -0.90] },
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotAt = (f) => {
+  for (const s of SHOTS) if (f >= s.a && f <= s.b) return s;
+  // Pengaman — tidak boleh terjadi kalau shot menutup semua frame:
+  // frame di luar rentang memakai shot TERDEKAT SEBELUMNYA, bukan shot
+  // terakhir. Dulu fallback ke shot terakhir membuat adegan akhir
+  // (malam) berkedip di celah antar-shot (Eps 3 v2: 19x).
+  let prev = SHOTS[0];
+  for (const s of SHOTS) { if (s.a <= f) prev = s; else break; }
+  return prev;
+};
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
@@ -62,103 +71,103 @@ export const lightFor = (S, f) => {
 const CAMS = {
   hook: [
     { f: 0, pos: [0.70, 8.40, 6], look: [-0.50, 7.30, -0.80], fov: 42 },
-    { f: 15, pos: [0.52, 8.40, 5.80], look: [-0.50, 7.30, -0.80], fov: 42 },
-    { f: 30, pos: [1, 8.40, 5.52], look: [-0.50, 7.30, -0.80], fov: 41 },
+    { f: 18, pos: [0.52, 8.40, 5.80], look: [-0.50, 7.30, -0.80], fov: 42 },
+    { f: 37, pos: [1, 8.40, 5.52], look: [-0.50, 7.30, -0.80], fov: 41 },
   ],
   s2: [
     { f: 38, pos: [-0.30, 9, 8.50], look: [-0.70, 7.40, -1], fov: 44 },
-    { f: 120, pos: [-0.36, 9, 8.21], look: [-0.70, 7.40, -1], fov: 44 },
-    { f: 203, pos: [0, 9, 7.84], look: [-0.70, 7.40, -1], fov: 43 },
+    { f: 127, pos: [-0.36, 9, 8.21], look: [-0.70, 7.40, -1], fov: 44 },
+    { f: 217, pos: [0, 9, 7.84], look: [-0.70, 7.40, -1], fov: 43 },
   ],
   s3: [
     { f: 218, pos: [0.70, 8.30, 7.30], look: [-0.50, 7.20, 0.50], fov: 42 },
-    { f: 243, pos: [0.52, 8.30, 7.10], look: [-0.50, 7.20, 0.50], fov: 42 },
-    { f: 268, pos: [1, 8.30, 6.82], look: [-0.50, 7.20, 0.50], fov: 41 },
+    { f: 250, pos: [0.52, 8.30, 7.10], look: [-0.50, 7.20, 0.50], fov: 42 },
+    { f: 282, pos: [1, 8.30, 6.82], look: [-0.50, 7.20, 0.50], fov: 41 },
   ],
   s4: [
     { f: 283, pos: [0.10, 8.90, 8.90], look: [-0.30, 7.30, -0.60], fov: 44 },
-    { f: 309, pos: [0.04, 8.90, 8.62], look: [-0.30, 7.30, -0.60], fov: 44 },
-    { f: 335, pos: [0.40, 8.90, 8.24], look: [-0.30, 7.30, -0.60], fov: 43 },
+    { f: 313, pos: [0.04, 8.90, 8.62], look: [-0.30, 7.30, -0.60], fov: 44 },
+    { f: 344, pos: [0.40, 8.90, 8.24], look: [-0.30, 7.30, -0.60], fov: 43 },
   ],
   s5: [
     { f: 345, pos: [0.90, 8.40, 6.20], look: [-0.30, 7.30, -0.60], fov: 42 },
-    { f: 370, pos: [0.72, 8.40, 6], look: [-0.30, 7.30, -0.60], fov: 42 },
-    { f: 396, pos: [1.20, 8.40, 5.72], look: [-0.30, 7.30, -0.60], fov: 41 },
+    { f: 376, pos: [0.72, 8.40, 6], look: [-0.30, 7.30, -0.60], fov: 42 },
+    { f: 408, pos: [1.20, 8.40, 5.72], look: [-0.30, 7.30, -0.60], fov: 41 },
   ],
   s6: [
-    { f: 409, pos: [-0.10, 7.95, 3.60], look: [-0.30, 7.40, 0], fov: 32 },
-    { f: 429, pos: [-0.13, 7.95, 3.49], look: [-0.30, 7.40, 0], fov: 32 },
-    { f: 450, pos: [0.20, 7.95, 3.35], look: [-0.30, 7.40, 0], fov: 31 },
+    { f: 409, pos: [-0.10, 7.95, 3.60], look: [-0.90, 7.35, 0.40], fov: 32 },
+    { f: 435, pos: [-0.13, 7.95, 3.49], look: [-0.90, 7.35, 0.40], fov: 32 },
+    { f: 461, pos: [-0.10, 7.95, 3.35], look: [-0.90, 7.35, 0.40], fov: 31 },
   ],
   s7: [
     { f: 462, pos: [-1.50, 8.15, 4], look: [-0.70, 7.40, -1], fov: 36 },
-    { f: 497, pos: [-1.38, 8.15, 3.85], look: [-0.70, 7.40, -1], fov: 36 },
-    { f: 532, pos: [-1.20, 8.15, 3.65], look: [-0.70, 7.40, -1], fov: 35 },
+    { f: 505, pos: [-1.38, 8.15, 3.85], look: [-0.70, 7.40, -1], fov: 36 },
+    { f: 548, pos: [-1.20, 8.15, 3.65], look: [-0.70, 7.40, -1], fov: 35 },
   ],
   s8: [
     { f: 549, pos: [0.50, 8.50, 5.80], look: [-0.70, 7.40, -1], fov: 42 },
-    { f: 577, pos: [0.32, 8.50, 5.60], look: [-0.70, 7.40, -1], fov: 42 },
-    { f: 605, pos: [0.80, 8.50, 5.32], look: [-0.70, 7.40, -1], fov: 41 },
+    { f: 583, pos: [0.32, 8.50, 5.60], look: [-0.70, 7.40, -1], fov: 42 },
+    { f: 617, pos: [0.80, 8.50, 5.32], look: [-0.70, 7.40, -1], fov: 41 },
   ],
   s9: [
     { f: 618, pos: [-1.50, 8.05, 5], look: [-0.70, 7.30, 0], fov: 36 },
-    { f: 678, pos: [-1.38, 8.05, 4.85], look: [-0.70, 7.30, 0], fov: 36 },
-    { f: 739, pos: [-1.20, 8.05, 4.65], look: [-0.70, 7.30, 0], fov: 35 },
+    { f: 683, pos: [-1.38, 8.05, 4.85], look: [-0.70, 7.30, 0], fov: 36 },
+    { f: 748, pos: [-1.20, 8.05, 4.65], look: [-0.70, 7.30, 0], fov: 35 },
   ],
   s10: [
-    { f: 749, pos: [-0.30, 7.85, 4.10], look: [-0.50, 7.30, 0.50], fov: 32 },
-    { f: 786, pos: [-0.33, 7.85, 3.99], look: [-0.50, 7.30, 0.50], fov: 32 },
-    { f: 824, pos: [0, 7.85, 3.85], look: [-0.50, 7.30, 0.50], fov: 31 },
+    { f: 749, pos: [-0.30, 7.85, 4.10], look: [-0.90, 7.35, 0.40], fov: 32 },
+    { f: 793, pos: [-0.33, 7.85, 3.99], look: [-0.90, 7.35, 0.40], fov: 32 },
+    { f: 838, pos: [-0.30, 7.85, 3.85], look: [-0.90, 7.35, 0.40], fov: 31 },
   ],
   s11: [
     { f: 839, pos: [1.40, 8.40, 6.60], look: [0.20, 7.30, -0.20], fov: 42 },
-    { f: 874, pos: [1.22, 8.40, 6.40], look: [0.20, 7.30, -0.20], fov: 42 },
-    { f: 909, pos: [1.70, 8.40, 6.12], look: [0.20, 7.30, -0.20], fov: 41 },
+    { f: 880, pos: [1.22, 8.40, 6.40], look: [0.20, 7.30, -0.20], fov: 42 },
+    { f: 921, pos: [1.70, 8.40, 6.12], look: [0.20, 7.30, -0.20], fov: 41 },
   ],
   s12: [
     { f: 922, pos: [0.60, 8.90, 9.30], look: [0.20, 7.30, -0.20], fov: 44 },
-    { f: 948, pos: [0.54, 8.90, 9.02], look: [0.20, 7.30, -0.20], fov: 44 },
-    { f: 974, pos: [0.90, 8.90, 8.64], look: [0.20, 7.30, -0.20], fov: 43 },
+    { f: 954, pos: [0.54, 8.90, 9.02], look: [0.20, 7.30, -0.20], fov: 44 },
+    { f: 987, pos: [0.90, 8.90, 8.64], look: [0.20, 7.30, -0.20], fov: 43 },
   ],
   s13: [
-    { f: 988, pos: [-0.30, 7.80, 4], look: [-0.50, 7.25, 0.40], fov: 32 },
-    { f: 1044, pos: [-0.33, 7.80, 3.89], look: [-0.50, 7.25, 0.40], fov: 32 },
-    { f: 1100, pos: [0, 7.80, 3.75], look: [-0.50, 7.25, 0.40], fov: 31 },
+    { f: 988, pos: [-0.30, 7.80, 4], look: [-0.90, 7.35, 0.40], fov: 32 },
+    { f: 1048, pos: [-0.33, 7.80, 3.89], look: [-0.90, 7.35, 0.40], fov: 32 },
+    { f: 1109, pos: [-0.30, 7.80, 3.75], look: [-0.90, 7.35, 0.40], fov: 31 },
   ],
   s14: [
     { f: 1110, pos: [0.70, 8.90, 9.30], look: [0.30, 7.30, -0.20], fov: 44 },
-    { f: 1149, pos: [0.64, 8.90, 9.02], look: [0.30, 7.30, -0.20], fov: 44 },
-    { f: 1189, pos: [1, 8.90, 8.64], look: [0.30, 7.30, -0.20], fov: 43 },
+    { f: 1152, pos: [0.64, 8.90, 9.02], look: [0.30, 7.30, -0.20], fov: 44 },
+    { f: 1195, pos: [1, 8.90, 8.64], look: [0.30, 7.30, -0.20], fov: 43 },
   ],
   s15: [
     { f: 1196, pos: [1.50, 8.40, 6.60], look: [0.30, 7.30, -0.20], fov: 42 },
-    { f: 1254, pos: [1.32, 8.40, 6.40], look: [0.30, 7.30, -0.20], fov: 42 },
-    { f: 1313, pos: [1.80, 8.40, 6.12], look: [0.30, 7.30, -0.20], fov: 41 },
+    { f: 1260, pos: [1.32, 8.40, 6.40], look: [0.30, 7.30, -0.20], fov: 42 },
+    { f: 1325, pos: [1.80, 8.40, 6.12], look: [0.30, 7.30, -0.20], fov: 41 },
   ],
   s16: [
     { f: 1326, pos: [-0.60, 7.30, 5.70], look: [0.20, 6.55, 0.70], fov: 36 },
-    { f: 1350, pos: [-0.48, 7.30, 5.55], look: [0.20, 6.55, 0.70], fov: 36 },
-    { f: 1374, pos: [-0.30, 7.30, 5.35], look: [0.20, 6.55, 0.70], fov: 35 },
+    { f: 1355, pos: [-0.48, 7.30, 5.55], look: [0.20, 6.55, 0.70], fov: 36 },
+    { f: 1384, pos: [-0.30, 7.30, 5.35], look: [0.20, 6.55, 0.70], fov: 35 },
   ],
   s17: [
     { f: 1385, pos: [1.40, 7.65, 7.50], look: [0.20, 6.55, 0.70], fov: 42 },
-    { f: 1406, pos: [1.22, 7.65, 7.30], look: [0.20, 6.55, 0.70], fov: 42 },
-    { f: 1427, pos: [1.70, 7.65, 7.02], look: [0.20, 6.55, 0.70], fov: 41 },
+    { f: 1410, pos: [1.22, 7.65, 7.30], look: [0.20, 6.55, 0.70], fov: 42 },
+    { f: 1436, pos: [1.70, 7.65, 7.02], look: [0.20, 6.55, 0.70], fov: 41 },
   ],
   s18: [
     { f: 1437, pos: [0.10, 8.10, 4.10], look: [0.90, 7.35, -0.90], fov: 36 },
-    { f: 1479, pos: [0.22, 8.10, 3.95], look: [0.90, 7.35, -0.90], fov: 36 },
-    { f: 1521, pos: [0.40, 8.10, 3.75], look: [0.90, 7.35, -0.90], fov: 35 },
+    { f: 1484, pos: [0.22, 8.10, 3.95], look: [0.90, 7.35, -0.90], fov: 36 },
+    { f: 1532, pos: [0.40, 8.10, 3.75], look: [0.90, 7.35, -0.90], fov: 35 },
   ],
   s19: [
-    { f: 1533, pos: [1.10, 7.90, 2.70], look: [0.90, 7.35, -0.90], fov: 32 },
-    { f: 1608, pos: [1.07, 7.90, 2.59], look: [0.90, 7.35, -0.90], fov: 32 },
-    { f: 1684, pos: [1.40, 7.90, 2.45], look: [0.90, 7.35, -0.90], fov: 31 },
+    { f: 1533, pos: [1.10, 7.90, 2.70], look: [0.30, 7.35, 0.20], fov: 32 },
+    { f: 1615, pos: [1.07, 7.90, 2.59], look: [0.30, 7.35, 0.20], fov: 32 },
+    { f: 1698, pos: [1.10, 7.90, 2.45], look: [0.30, 7.35, 0.20], fov: 31 },
   ],
   akhir: [
     { f: 1699, pos: [2.10, 8.45, 5.90], look: [0.90, 7.35, -0.90], fov: 42 },
-    { f: 1721, pos: [1.92, 8.45, 5.70], look: [0.90, 7.35, -0.90], fov: 42 },
-    { f: 1744, pos: [2.40, 8.45, 5.42], look: [0.90, 7.35, -0.90], fov: 41, roll: -3 },
+    { f: 1724, pos: [1.92, 8.45, 5.70], look: [0.90, 7.35, -0.90], fov: 42 },
+    { f: 1750, pos: [2.40, 8.45, 5.42], look: [0.90, 7.35, -0.90], fov: 41, roll: -3 },
   ],
 };
 const KICKS = [{ f: 1699, a: 0.05 }];
@@ -181,7 +190,7 @@ export const camAt = (f) => {
 // ---------- lens ----------
 export const dofAt = (f) => {
   const S = shotAt(f), C = camAt(f);
-  const focus = S.focus || [0, 7.0, -2]; // fokus adegan (bukan titik tetap)
+  const focus = S.look || S.focus || [0, 7.0, -2]; // titik pandang kamera (bukan fokus adegan)
   return { focus: dist(C.pos, focus), cinf: 10 };
 };
 
@@ -242,7 +251,7 @@ export const actorsAt = (f, T) => {
       break;
     }
     case 's9': {
-      const wx = -3.20 + (2.20 - -3.20) * smooth(ramp(f, 618, 739));
+      const wx = -3.20 + (2.20 - -3.20) * smooth(ramp(f, 618, 748));
       folk('guru', { seed: 21, expr: 'neutral', L: 'hang', R: 'hang', step: (f - 618) * 0.08 }, [wx, DECK, -0.60]);
       folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang' }, [-0.90, DECK, 0.40]);
       break;
@@ -268,8 +277,8 @@ export const actorsAt = (f, T) => {
       break;
     }
     case 's14': {
-      const wx = 1.10 + (3.20 - 1.10) * (1 - smooth(ramp(f, 1146, 1189)));
-      mayor({ seed: 3, expr: 'stern', L: 'hang', R: 'up', step: (f - 1146) * 0.08 }, [wx, DECK, -0.70]);
+      const wx = 1.10 + (3.20 - 1.10) * (1 - smooth(ramp(f, 1147, 1195)));
+      mayor({ seed: 3, expr: 'stern', L: 'hang', R: 'up', step: (f - 1147) * 0.08 }, [wx, DECK, -0.70]);
       folk('guru', { seed: 22, expr: 'nervous', L: 'hang', R: 'hang' }, [-1.20, DECK, 0.20]);
       folk('pedagang', { seed: 11, expr: 'neutral', L: 'hang', R: 'hang' }, [-0.20, DECK, 0.50]);
       break;
